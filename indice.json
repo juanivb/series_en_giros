@@ -3,7 +3,7 @@
  "bajada": "Una introducción dibujada",
  "capitulos": [
   {"n": 1, "titulo": "Una serie es un camino", "ve": "Cada paso es un giro, y muchas flechas juntas hacen un abanico.", "archivo": "01_una_serie_es_un_camino", "scripts": ["nucleo.js", "dibujo.js", "datos.js", "cap01.js"]},
-  {"n": 2, "titulo": "Ruido blanco y paseo al azar", "ve": "La flecha se achica siempre en la misma proporción.", "archivo": null},
+  {"n": 2, "titulo": "Ruido blanco y paseo al azar", "ve": "La flecha se achica siempre en la misma proporción.", "archivo": "02_ruido_blanco_y_paseo_al_azar", "scripts": ["nucleo.js", "dibujo.js", "datos.js", "cap02.js"]},
   {"n": 3, "titulo": "Memoria y raíz unitaria", "ve": "El abanico que se frena y el que no para.", "archivo": "03_memoria_y_raiz_unitaria", "scripts": ["nucleo.js", "dibujo.js", "datos.js", "cap03.js"]},
   {"n": 4, "titulo": "Estacionariedad y relojes", "ve": "El mismo abanico, medido con otro reloj.", "archivo": null},
   {"n": 5, "titulo": "Ergodicidad", "ve": "Una serie larga contra muchas cortas.", "archivo": null},

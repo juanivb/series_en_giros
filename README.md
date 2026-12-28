@@ -2,7 +2,7 @@
 
 Un libro introductorio de series de tiempo, en forma de sitio web. Dibuja los conceptos fundamentales con un mismo objeto: una flecha que gira con cada paso de la serie (z).
 
-**Estado:** están completos los capítulos 1 (Una serie es un camino), 3 (Memoria y raíz unitaria, el modelo para los demás), 7 (Antes y después), 8 (Dos series y cointegración) y 9 (Golpes y respuestas). Los otros cinco están en `indice.json`, sin escribir.
+**Estado:** están completos los capítulos 1 (Una serie es un camino), 2 (Ruido blanco y paseo al azar), 3 (Memoria y raíz unitaria, el modelo para los demás), 7 (Antes y después), 8 (Dos series y cointegración) y 9 (Golpes y respuestas). Los otros cuatro están en `indice.json`, sin escribir.
 
 ## Ver el sitio
 
@@ -24,6 +24,8 @@ python3 verificaciones/cap03.py
 python3 verificaciones/texto_cap03.py
 python3 verificaciones/cap01.py
 python3 verificaciones/texto_cap01.py
+python3 verificaciones/cap02.py
+python3 verificaciones/texto_cap02.py
 python3 verificaciones/cap07.py
 python3 verificaciones/texto_cap07.py
 python3 verificaciones/cap08.py
@@ -33,12 +35,12 @@ python3 verificaciones/cap09_robustas.py
 python3 verificaciones/texto_cap09.py
 ```
 
-El primero compara las cuentas de las figuras con las fórmulas. El segundo calcula los números del capítulo (`cap03.json`). El tercero comprueba que el texto diga esos números. Los demás hacen lo mismo para los capítulos 1, 7, 8 y 9. `cap09_robustas.py` compara la flecha con las regresiones robustas, con el criterio fijado antes en `cap09_robustas_CRITERIO.md`; dio empate.
+El primero compara las cuentas de las figuras con las fórmulas. El segundo calcula los números del capítulo (`cap03.json`). El tercero comprueba que el texto diga esos números. Los demás hacen lo mismo para los capítulos 1, 2, 7, 8 y 9. `cap09_robustas.py` compara la flecha con las regresiones robustas, con el criterio fijado antes en `cap09_robustas_CRITERIO.md`; dio empate.
 
 `verificaciones/cap09_base.py` es la primera cuenta que se hizo para el capítulo 9. Quedó como antecedente: ahí el rival era débil.
 
 ## Datos
 
-Todo lo de `datos/` sale de la librería statsmodels (`datos/exportar.py` y los scripts `cap01.py`, `cap07.py`, `cap08.py` y `cap09.py`), que declara esas series de dominio público.
+Los dólares por euro (`datos/euro.csv`) son de la serie DEXUSEU de la Reserva Federal de Estados Unidos (informe H.10), de dominio público con pedido de cita; `datos/euro.py` la pasa de diaria a semanal. Los decimales de π los calcula `cap02.py`. Todo lo demás de `datos/` sale de la librería statsmodels (`datos/exportar.py` y los scripts `cap01.py`, `cap07.py`, `cap08.py` y `cap09.py`), que declara esas series de dominio público.
 
 La manera de escribir y dibujar está en `GUIA_DE_ESTILO.md`.

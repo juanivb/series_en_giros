@@ -115,7 +115,7 @@ de bien. La ventaja es verlas juntas.
 | la dispersión | cuánto varían los pasos | cuánto se acorta |
 | la estacionalidad | se repite cada tantos meses | el abanico se cierra cada tantos meses |
 
-De acá salen los demás capítulos. Qué pasa si los pasos no tienen ninguna relación entre sí es el capítulo 2. Si el abanico se abre para siempre o se frena, el [capítulo 3](03_memoria_y_raiz_unitaria.html). Y qué pasa si hay dos series y
+De acá salen los demás capítulos. Qué pasa si los pasos no tienen ninguna relación entre sí es el [capítulo 2](02_ruido_blanco_y_paseo_al_azar.html). Si el abanico se abre para siempre o se frena, el [capítulo 3](03_memoria_y_raiz_unitaria.html). Y qué pasa si hay dos series y
 queremos saber cuál se mueve primero, el [capítulo 7](07_antes_y_despues.html): ahí el círculo no alcanza.
 
 ## Para probar
@@ -133,7 +133,7 @@ queremos saber cuál se mueve primero, el [capítulo 7](07_antes_y_despues.html)
 2. Doce: 12 por 30 son 360 grados. Subiste 12 unidades y la flecha dice que no te moviste. Es la vuelta de más.
 3. Con 180, 0,64. Con 360, 0: se cancelan todas.
 4. Con 7 días, y también con 14, con 21 y con todos los múltiplos de 7.
-5. No. En la lotería el orden no dice nada. Es una serie sin memoria, y es el tema del capítulo 2.
+5. No. En la lotería el orden no dice nada. Es una serie sin memoria, y es el tema del [capítulo 2](02_ruido_blanco_y_paseo_al_azar.html).
 
 </details>
 

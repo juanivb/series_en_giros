@@ -75,6 +75,17 @@
   function areaEsperada(r, N) { let a = 0; for (let h = 1; h < N; h++) a += ((N - h) * (r(h) - r(-h))) / 2; return a; }
   // Dos giros iguales de un cuerpo, en los dos órdenes: ángulo entre los dos finales.
   const desorden = (a) => 4 * Math.asin(Math.sin(a / 2) ** 2);
+  // Pasos que dependen del anterior: hay unos pocos pasos posibles y P[i][j] es la chance de pasar del i al j. Largo exacto de la flecha promedio, de 0 a N.
+  function cadena(pasos, P, s, N) {
+    const K = pasos.length, giro = (c, k, j) => [c * Math.cos(s * pasos[j]) - k * Math.sin(s * pasos[j]), c * Math.sin(s * pasos[j]) + k * Math.cos(s * pasos[j])], largo = (v) => Math.hypot(v.reduce((a, q) => a + q[0], 0), v.reduce((a, q) => a + q[1], 0));
+    let v = pasos.map((_, j) => giro(1 / K, 0, j)); const z = [1, largo(v)];
+    while (z.length <= N) { v = pasos.map((_, j) => giro(v.reduce((a, q, i) => a + q[0] * P[i][j], 0), v.reduce((a, q, i) => a + q[1] * P[i][j], 0), j)); z.push(largo(v)); }
+    return z;
+  }
+  function pasosCadena(M, T, semilla, pasos, P) {
+    const u = azar(semilla), sale = (f) => { let q = u(), j = 0; while (j < f.length - 1 && q >= f[j]) q -= f[j++]; return j; };
+    return Array.from({ length: M }, () => { let i = Math.floor(u() * pasos.length); return Float64Array.from({ length: T }, (_, t) => { if (t) i = sale(P[i]); return pasos[i]; }); });
+  }
   // Flecha promedio de una lista de desplazamientos: gira s radianes por unidad.
   function flecha(desplazamientos, s) {
     let c = 0, k = 0;
@@ -116,6 +127,6 @@
     const t = x.toFixed(d === undefined ? 2 : d);
     return (Number(t) === 0 ? t.replace("-", "") : t).replace(".", ",").replace("-", "−");
   }
-  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
+  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
   if (typeof module !== "undefined" && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(typeof window !== "undefined" ? window : globalThis);

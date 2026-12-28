@@ -44,6 +44,12 @@ for (const phi of [0.8, 1]) {
 // capítulo 1: el abanico del CO2, contra Python
 { const x = require("fs").readFileSync(__dirname + "/../datos/co2.csv", "utf8").trim().split("\n").slice(1).map((l) => +l.split(",")[1]), J = require("./cap01.json");
   for (const n of [1, 6, 12, 18, 24, 36]) ver(`CO2, largo en ${n} meses`, N.flecha(N.ventanas(x, n, 1), 0.3).largo, J.largo[n], 0.0051); ver("CO2, giro en 12 meses", N.flecha(N.ventanas(x, 12, 1), 0.3).angulo / 0.3, J.giro_en_ppm[12], 0.051); }
+// capítulo 2: pasos con y sin memoria, y las series reales, contra Python
+{ const J = require("./cap02.json"), A = require("../datos/azar.json"), b = Math.sqrt(2 - 0.09), par = (q) => [[q, 1 - q], [1 - q, q]], f = [0.475, 0.475, 0.025, 0.025], g = [0.025, 0.025, 0.475, 0.475];
+  for (const [k, p, P] of [["moneda", [1, -1], par(0.5)], ["envion", [1, -1], par(0.75)], ["rebote", [1, -1], par(0.25)], ["rachas", [0.3, -0.3, b, -b], [f, f, g, g]]]) {
+    const z = N.cadena(p, P, 0.3, 24); for (const n of [1, 8, 24]) ver(`${k}, largo exacto a los ${n} pasos`, z[n], J.proporcion[k].z[n], 1e-4); ver(`${k}, simulado a los 24`, N.flecha(N.pasosCadena(M, 24, 51, p, P).map((e) => N.camino(e, 1)[24]), 0.3).largo, z[24], 0.02); }
+  const x = { pi: Array.from(N.camino(Float64Array.from(A.pi, (c) => +c - 4.5), 1)), euro: A.euro.x.map((v) => 100 * Math.log(v)) };
+  for (const k in x) for (const n of [2, 10, 20]) ver(`${k}, largo en ${n} pasos`, N.flecha(N.ventanas(x[k], n, N.pasoTipico(x[k])), 0.3).largo, J.reales[k].z[n], 0.0051); }
 // los números que se muestran
 for (const [x, d, t] of [[-0.2, , "−0,20"], [-0.198, , "−0,20"], [-0.001, , "0,00"], [0, , "0,00"], [-0.4, 0, "0"], [-0.6, 0, "−1"], [1.255, 1, "1,3"], [-0.04, 1, "0,0"], [12.5, 2, "12,50"]]) {
   const ok = N.num(x, d) === t; if (!ok) fallas++; console.log((ok ? "bien " : "FALLA") + ` se escribe ${x}: ${N.num(x, d)}`); }
