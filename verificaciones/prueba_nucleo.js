@@ -29,6 +29,9 @@ for (const phi of [0.8, 1]) {
 { const A = [[0.6, 0.3], [0, 0.8]], g = N.golpes(2, 9, 15, "parejos"), h = Float64Array.from(g[1]); h[0] += 1;
   const d = N.camino2(g[0], h, A)[0][4] - N.camino2(g[0], g[1], A)[0][4]; ver("respuesta del pan a la nafta, 3 días", d, N.potencias(A, 3)[3][0][1], 1e-12); ver("y contra el valor del texto", d, 0.444, 1e-9);
   const Z = N.potencias([[0.7, 0.3], [0.1, 0.9]], 200)[200]; ver("dos series atadas: destino del golpe de A", Z[0][0], 0.25, 1e-9); ver("igual en las dos series", Z[0][0] - Z[1][0], 0, 1e-9); }
+// la nube de dos series atadas: apertura de cada mezcla, fórmula contra 20.000 parejas
+{ const A = [[1, 0], [0.2, 0.8]], K = 20, S = N.nube(A, K), u = N.golpes(M, K, 21, "parejos"), v = N.golpes(M, K, 22, "parejos"), P = u.map((r, i) => { const [x, y] = N.camino2(r, v[i], A); return [x[K], y[K]]; });
+  for (const g of [0, 45, 135]) { const a = (g * Math.PI) / 180, t = N.aperturaMezcla(S, a); ver(`apertura de la mezcla a ${g} grados`, N.desvio(P.map(([x, y]) => x * Math.cos(a) + y * Math.sin(a))) ** 2, t, 0.04 * t); } }
 // los números que se muestran
 for (const [x, d, t] of [[-0.2, , "−0,20"], [-0.198, , "−0,20"], [-0.001, , "0,00"], [0, , "0,00"], [-0.4, 0, "0"], [-0.6, 0, "−1"], [1.255, 1, "1,3"], [-0.04, 1, "0,0"], [12.5, 2, "12,50"]]) {
   const ok = N.num(x, d) === t; if (!ok) fallas++; console.log((ok ? "bien " : "FALLA") + ` se escribe ${x}: ${N.num(x, d)}`); }

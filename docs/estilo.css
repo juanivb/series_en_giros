@@ -51,3 +51,5 @@ canvas{display:block;width:100%}
 .indice .n{color:var(--suave);width:1.4em;text-align:right;font-variant-numeric:tabular-nums}.indice p{margin:2px 0 0;color:var(--suave);font-size:15px}
 .indice em{font-style:normal}
 @media (max-width:640px){body{font-size:17px}h1{font-size:30px}h2{font-size:23px}.pregunta{font-size:21px}.dos{gap:10px}.dos.desparejo{grid-template-columns:1fr}.pasos{flex-direction:column}}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.panel.sinmarca h4::before{display:none}
+@media (max-width:640px){.tres{grid-template-columns:1fr}}

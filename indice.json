@@ -9,7 +9,7 @@
   {"n": 5, "titulo": "Ergodicidad", "ve": "Una serie larga contra muchas cortas.", "archivo": null},
   {"n": 6, "titulo": "Volatilidad", "ve": "Pasos que giran mucho o poco, en rachas.", "archivo": null},
   {"n": 7, "titulo": "Antes y después", "ve": "Giros que cambian si cambia el orden: del círculo a la esfera.", "archivo": null},
-  {"n": 8, "titulo": "Dos series y cointegración", "ve": "Quién va antes, y la dirección en que el abanico no se abre.", "archivo": null},
+  {"n": 8, "titulo": "Dos series y cointegración", "ve": "Punto, recta o plano: la única dirección en que el abanico se frena.", "archivo": "08_dos_series_y_cointegracion", "scripts": ["nucleo.js", "dibujo.js", "datos.js", "cap08.js"]},
   {"n": 9, "titulo": "Golpes y respuestas", "ve": "Un golpe hace girar el abanico; cada clase de golpe lo abre un poco.", "archivo": "09_golpes_y_respuestas", "scripts": ["nucleo.js", "dibujo.js", "datos.js", "cap09.js"]},
   {"n": 10, "titulo": "Dónde engaña el dibujo", "ve": "Golpes grandes, vueltas de más y lo que z no ve.", "archivo": null}
  ]

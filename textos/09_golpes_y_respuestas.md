@@ -133,8 +133,8 @@ mal, y un gráfico con una sola línea lo esconde.
 
 ## Dos series atadas
 
-Tenemos tres herramientas sobre un dibujo. ¿Hay alguna situación en la que las tres muestren un mismo hecho? Sí, y es la del capítulo 8: dos series **cointegradas**, que se van lejos pero nunca
-una de la otra.
+Tenemos tres herramientas sobre un dibujo. ¿Hay alguna situación en la que las tres muestren un mismo hecho? Sí, y es la del
+[capítulo 8](08_dos_series_y_cointegracion.html): dos series **cointegradas**, que se van lejos pero nunca una de la otra.
 
 Pensá en el dólar en dos casas de cambio, A y B. Cada una tiene sus golpes. Si se separan, alguien compra en la barata y vende en la cara, y la diferencia se achica. Cada día A corrige una
 parte de la diferencia y B corrige otra.
@@ -154,7 +154,7 @@ Eso se ve en cada herramienta:
   cuarenta pasos van por 17 % y 9 %. A la larga explica lo mismo en los dos, el 10 %.
 - **En el abanico:** cada precio por su cuenta no para de abrirse: 6,1 a los diez pasos, 12,4 a los veinte, 24,9 a los cuarenta. La diferencia se frena en 3,1.
 
-Son tres maneras de ver un solo hecho: el lugar donde terminan los golpes. Y ese lugar clasifica todo lo que vimos en el libro:
+Son tres maneras de ver un solo hecho: el lugar donde terminan los golpes. Y ese lugar es el punto, la recta o el plano del capítulo 8. Allá era la forma de la nube; acá se ve de dónde sale:
 
 | las respuestas terminan… | las series son… | el abanico… |
 |---|---|---|

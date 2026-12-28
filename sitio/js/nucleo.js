@@ -45,6 +45,12 @@
     for (let h = 1; h <= H; h++) { const p = o[h - 1]; o.push([0, 1].map((i) => [0, 1].map((j) => A[i][0] * p[0][j] + A[i][1] * p[1][j]))); }
     return o;
   }
+  // Cómo se reparten N pasos de dos series con golpes de tamaño 1: varianzas y covarianza [xx, xy, yy]. Con el ángulo da la apertura de cada mezcla.
+  function nube(A, N) {
+    let a = 0, b = 0, c = 0; for (const P of potencias(A, N - 1)) { a += P[0][0] ** 2 + P[0][1] ** 2; b += P[0][0] * P[1][0] + P[0][1] * P[1][1]; c += P[1][0] ** 2 + P[1][1] ** 2; }
+    return [a, b, c];
+  }
+  const aperturaMezcla = (S, ang) => S[0] * Math.cos(ang) ** 2 + 2 * S[1] * Math.cos(ang) * Math.sin(ang) + S[2] * Math.sin(ang) ** 2;
   // Flecha promedio de una lista de desplazamientos: gira s radianes por unidad.
   function flecha(desplazamientos, s) {
     let c = 0, k = 0;
@@ -86,6 +92,6 @@
     const t = x.toFixed(d === undefined ? 2 : d);
     return (Number(t) === 0 ? t.replace("-", "") : t).replace(".", ",").replace("-", "−");
   }
-  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
+  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
   if (typeof module !== "undefined" && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(typeof window !== "undefined" ? window : globalThis);

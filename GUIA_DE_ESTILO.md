@@ -30,7 +30,7 @@ Todo número del texto sale de un script de `verificaciones/`.
 
 ## Figuras
 
-- Azul: lo que olvida. Naranja: lo que queda. Gris: cada serie suelta. Violeta y verde: dos clases de golpes. El color nunca es la única pista: hay título o leyenda.
+- Azul: lo que olvida. Naranja: lo que queda. Gris: cada serie suelta. Violeta y verde: dos series o dos clases de golpes. El color nunca es la única pista: hay título o leyenda.
 - Nada se mueve solo. La animación arranca con un botón.
 - Todo mando tiene rótulo y valor; todo lienzo, una descripción que se actualiza.
 - Lo simulado se dice que es simulado. Si una semilla se eligió, se dice cómo.
