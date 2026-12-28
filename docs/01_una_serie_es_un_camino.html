@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Una serie es un camino · Series de tiempo en giros</title><link rel="stylesheet" href="estilo.css"></head>
+<body class="">
+<header class="barra"><a href="index.html">Series de tiempo en giros</a></header>
+<main><p class="numero">Capítulo 1</p><h1>Una serie es un camino</h1>
+<p class="pregunta">¿Qué tiene de especial una lista de números que viene en orden?</p>
+
+<p>La temperatura de cada día. Las ventas de cada mes. Tu peso, si te subís a la balanza todas las mañanas. Son listas de números, pero no cualquier lista: cada número tiene su fecha. Eso es una <strong>serie de tiempo</strong>.</p>
+<p>La que sigue es famosa. Es la cantidad de dióxido de carbono en el aire, medida en la cima de un volcán de Hawái desde marzo de 1958. Charles Keeling empezó esas mediciones, y nos van a acompañar todo el capítulo.</p>
+<div class="figura" data-figura="mezcla"></div>
+
+<p class="pie">A la izquierda, la serie. A la derecha, cuántos meses hay de cada valor. Las unidades son partes por millón: cuántas moléculas de cada millón son de dióxido de carbono.</p>
+
+<p>Apretá «Mezclar las fechas». Los números son los mismos, y las barras de la derecha no se mueven: el promedio, el máximo y el mínimo siguen igual. Pero lo que se veía, la subida y las ondas, desapareció.</p>
+<p><strong>Estaba en el orden.</strong> Por eso las series de tiempo necesitan sus propias herramientas. Una encuesta se puede mezclar sin perder nada; una serie, no.</p>
+<h2>Un camino hecho de pasos</h2>
+<p>Si el orden importa, conviene mirar la serie como un <strong>camino</strong>. Hoy estás en un lugar. Mañana das un paso, para arriba o para abajo, y estás en otro.</p>
+<p>Hay dos maneras de contar el mismo camino:</p>
+<ul>
+<li><strong>por los lugares:</strong> dónde estás en cada momento. Se llama el <strong>nivel</strong>;</li>
+<li><strong>por los pasos:</strong> cuánto te moviste de un momento al siguiente. Se llaman <strong>diferencias</strong>, y en este libro, pasos.</li>
+</ul>
+<p>Con los pasos y el punto de partida se reconstruye el camino: se van sumando.</p>
+<div class="formula">lugar de hoy = lugar de ayer + paso de hoy</div>
+
+<p>Parece una pavada, pero casi todo lo que sigue sale de ahí: preguntar cómo es una serie es preguntar cómo son sus pasos y cómo se encadenan.</p>
+<h2>Una flecha que gira</h2>
+<p>Ahora el dibujo del libro. Además del camino, vamos a tener una flecha. Arranca apuntando a la derecha, y <strong>cada paso la hace girar</strong>: si la serie sube, para un lado; si baja, para el otro.</p>
+<p>Armá tu propia serie y mirá las dos cosas a la vez.</p>
+<div class="figura" data-figura="armar"></div>
+
+<p class="pie">A la izquierda, el camino. A la derecha, la flecha: cada paso la gira 30 grados. La línea fina marca por dónde fue girando desde la derecha.</p>
+
+<p>Fijate en dos cosas:</p>
+<ul>
+<li>La flecha guarda <strong>cuánto te alejaste</strong> del comienzo. Si subís tres y bajás tres, vuelve a apuntar a la derecha.</li>
+<li>La flecha <strong>siempre mide lo mismo</strong>. Podés subir mil, y sigue en el círculo. Un número puede ser enorme; un giro, no.</li>
+</ul>
+<h3>Cuánto gira</h3>
+<p>En la figura de arriba cada unidad giraba 30 grados, pero eso lo elegimos nosotros. Cuánto gira la flecha por cada unidad es la <strong>sonda</strong>, y la escribimos <em>s</em>. Se mide en radianes: uno son 57 grados.</p>
+<div class="figura" data-figura="sonda"></div>
+
+<p class="pie">El dióxido de carbono desde 1958 y su flecha. La espiral cuenta las vueltas.</p>
+
+<p>Elegir la sonda es como elegir el aumento de una lupa. Con 0,02 la flecha casi no se entera: en 43 años gira 0,2 vueltas. Con 0,5 da 4,4 vueltas, y ahí hay un problema: después de una vuelta completa, la flecha
+queda igual que al principio. <strong>Dos lugares muy distintos pueden dar la misma flecha.</strong> Hay que elegir una sonda con la que los movimientos que nos interesan giren bastante, pero menos de media vuelta.</p>
+<h2>Muchas flechas: el abanico</h2>
+<p>Con una sola flecha no ganamos mucho: es el mismo camino, dibujado de otra manera. Lo interesante aparece al juntar muchas.</p>
+<p>Varias flechas juntas hacen un <strong>abanico</strong>, y un abanico se puede promediar. Se ponen las flechas una a continuación de la otra, se mira dónde se termina y se divide por cuántas son.</p>
+<div class="figura" data-figura="promedio"></div>
+
+<p class="pie">Trece flechas y su promedio, la gruesa.</p>
+
+<p>El promedio dice dos cosas a la vez:</p>
+<ul>
+<li><strong>su dirección</strong> es hacia dónde apunta el conjunto;</li>
+<li><strong>su largo</strong> es cuán de acuerdo están. Si apuntan todas igual, mide 1. Si apuntan para cualquier lado, se cancelan y mide casi 0.</li>
+</ul>
+<p>Esa flecha promedio es la protagonista del libro. La vamos a llamar <strong>z</strong>.</p>
+<div class="definicion">
+<p><strong>Con la cuenta.</strong> Una serie de tiempo es una lista de números en la que el orden importa. Se describe por sus pasos: cuánto suben en promedio (la <strong>tendencia</strong>) y cuánto varían (la <strong>dispersión</strong>).</p>
+<p><strong>Con el dibujo.</strong> Una serie es un camino, y cada paso es un giro. La flecha promedio apunta según la tendencia, y es más corta cuanto mayor es la dispersión.</p>
+</div>
+
+<h2>Con datos reales: un abanico que se cierra</h2>
+<p>¿De dónde sacamos muchas flechas, si tenemos una sola serie? Cortándola en pedazos. Tomamos todos los pedazos de seis meses: de enero a julio, de febrero a agosto, y así. Cada uno sube o baja algo, y eso da una flecha.</p>
+<div class="figura" data-figura="anio"></div>
+
+<p class="pie">A la izquierda, una flecha por cada pedazo y la flecha promedio. A la derecha, cuánto mide el promedio según el largo de los pedazos. Sonda: 0,3, o sea 17 grados por unidad.</p>
+
+<p>Con pedazos de 6 meses hay desacuerdo: el 53 % sube y el resto baja, y la flecha promedio mide 0,42. Ahora llevalo a 12 meses. <strong>El abanico se cierra</strong>: el 98 % sube, y casi todos en la misma medida. La flecha mide 0,98. Seguí hasta 18 y se
+abre otra vez, hasta 0,41. En 24 se vuelve a cerrar.</p>
+<p>Lo que estás viendo son las estaciones. En primavera y verano del hemisferio norte las plantas crecen y sacan dióxido de carbono del aire; en otoño e invierno lo devuelven. Entre mayo y octubre baja 5,5 unidades, en promedio.
+Si comparás enero con julio, mezclás estaciones. Si comparás enero con enero, la estación es la misma y desaparece.</p>
+<p>¿Y qué queda cuando desaparece? El giro. A los 12 meses la flecha promedio no apunta a la derecha: su giro equivale a 1,3 unidades. Es lo que subió el dióxido de carbono por año, sin las estaciones en el medio. A los 24 meses equivale a 2,6, y a
+los 36, a 3,9: siempre 1,3 por año.</p>
+<p>Un solo dibujo mostró dos cosas que en los libros van en capítulos separados: la <strong>estacionalidad</strong> (el abanico se cierra cada 12 meses) y la <strong>tendencia</strong> (hacia dónde apunta cuando se cierra). Las herramientas de siempre las encuentran igual
+de bien. La ventaja es verlas juntas.</p>
+<h2>Dónde engaña el dibujo</h2>
+<p><strong>La flecha da vueltas.</strong> Con una sonda grande, subir mucho y no subir nada pueden verse igual. Antes de creerle a un abanico, probá con una sonda más chica.</p>
+<p><strong>Mira las puntas, no el medio.</strong> La flecha de un pedazo guarda cuánto se movió la serie entre el principio y el final. Si en el medio subió hasta el cielo y volvió, no se entera.</p>
+<p><strong>Una flecha corta no dice por qué.</strong> El desacuerdo puede venir del azar, de las estaciones o de que la serie cambió con los años. Acá supimos que eran las estaciones porque el abanico se cierra a los 12 meses, y no por verlo abierto a los 6.</p>
+<p><strong>Los pedazos se pisan.</strong> El que va de enero a julio y el que va de febrero a agosto comparten cinco meses. Son muchas flechas, pero no son independientes.</p>
+<h2>En resumen</h2>
+<div class="tabla"><table>
+<thead>
+<tr>
+  <th></th>
+  <th>con la cuenta</th>
+  <th>con el dibujo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>una serie</td>
+  <td>números con fecha</td>
+  <td>un camino</td>
+</tr>
+<tr>
+  <td>un paso</td>
+  <td>la diferencia con el anterior</td>
+  <td>un giro</td>
+</tr>
+<tr>
+  <td>la tendencia</td>
+  <td>cuánto sube en promedio</td>
+  <td>hacia dónde apunta la flecha promedio</td>
+</tr>
+<tr>
+  <td>la dispersión</td>
+  <td>cuánto varían los pasos</td>
+  <td>cuánto se acorta</td>
+</tr>
+<tr>
+  <td>la estacionalidad</td>
+  <td>se repite cada tantos meses</td>
+  <td>el abanico se cierra cada tantos meses</td>
+</tr>
+</tbody>
+</table></div>
+<p>De acá salen los demás capítulos. Qué pasa si los pasos no tienen ninguna relación entre sí es el capítulo 2. Si el abanico se abre para siempre o se frena, el <a href="03_memoria_y_raiz_unitaria.html">capítulo 3</a>. Y qué pasa si hay dos series y
+queremos saber cuál se mueve primero, el <a href="07_antes_y_despues.html">capítulo 7</a>: ahí el círculo no alcanza.</p>
+<h2>Para probar</h2>
+<ol>
+<li>En «Armá tu serie», hacé dos caminos distintos que dejen la flecha en el mismo lugar. ¿Qué tienen en común?</li>
+<li>¿Cuántos pasos «Sube» hacen falta para que la flecha vuelva a apuntar a la derecha?</li>
+<li>En el promedio, abrí las flechas a 180 grados y después a 360. ¿Cuánto mide en cada caso?</li>
+<li>Un kiosco vende mucho los lunes y poco los demás días. Si cortás la serie diaria en pedazos, ¿con qué largo se cierra el abanico?</li>
+<li>Si mezclás los números de la lotería de todo el año, ¿se pierde algo?</li>
+</ol>
+<details>
+<summary>Ver las respuestas</summary>
+
+<ol>
+<li>Que sus pasos suman lo mismo. El orden puede ser cualquiera.</li>
+<li>Doce: 12 por 30 son 360 grados. Subiste 12 unidades y la flecha dice que no te moviste. Es la vuelta de más.</li>
+<li>Con 180, 0,64. Con 360, 0: se cancelan todas.</li>
+<li>Con 7 días, y también con 14, con 21 y con todos los múltiplos de 7.</li>
+<li>No. En la lotería el orden no dice nada. Es una serie sin memoria, y es el tema del capítulo 2.</li>
+</ol>
+</details>
+
+<div class="nota">
+<p><strong>Nota técnica.</strong> La flecha de una serie es e<sup>i·s·(x<sub>t</sub> − x<sub>0</sub>)</sup>, y z es el promedio de esas flechas. Con pedazos de una serie, es la función característica empírica de los cambios a <em>N</em> meses. Si los cambios
+son normales con media <em>m</em> y varianza <em>v</em>, su ángulo es <em>s·m</em> y su largo, e<sup>−s²v/2</sup>.</p>
+<p>Leer un camino por lo que le hace a algo que arrastra, en vez de por sus valores, es una idea con nombre: el <em>desarrollo</em> de un camino. Viene de Chen (1957) y está en la base de la teoría de <em>rough paths</em> de Lyons (1998). El promedio de los desarrollos es la función
+característica de caminos de Chevyrev y Lyons (2016). Este libro usa la versión más chica de esa idea, con una flecha en el círculo y, en el capítulo 7, en la esfera, y la explica con las preguntas de la econometría.</p>
+<p>La serie es el promedio mensual de las mediciones semanales. Faltaban 5 de los 526 meses y se completaron con una línea recta entre los vecinos.</p>
+</div>
+
+<h2>Para seguir leyendo</h2>
+<ul>
+<li>C. D. Keeling y otros (1976), «Atmospheric carbon dioxide variations at Mauna Loa Observatory, Hawaii», <em>Tellus</em> 28.</li>
+<li>K.-T. Chen (1957), «Integration of Paths, Geometric Invariants and a Generalized Baker–Hausdorff Formula», <em>Annals of Mathematics</em> 65.</li>
+<li>T. Lyons (1998), «Differential equations driven by rough signals», <em>Revista Matemática Iberoamericana</em> 14.</li>
+<li>I. Chevyrev y T. Lyons (2016), «Characteristic functions of measures on geometric rough paths», <em>The Annals of Probability</em> 44.</li>
+</ul>
+<p><strong>Los datos.</strong> Dióxido de carbono en Mauna Loa, de C. D. Keeling y T. P. Whorf (2004), de la librería statsmodels, que los declara de dominio público.</p>
+
+<nav class="pasos" aria-label="Capítulos vecinos"><span></span><span class="falta">Después: 2. Ruido blanco y paseo al azar (en preparación)</span></nav></main>
+<script src="js/nucleo.js"></script>
+<script src="js/dibujo.js"></script>
+<script src="js/datos.js"></script>
+<script src="js/cap01.js"></script>
+</body></html>

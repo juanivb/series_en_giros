@@ -41,6 +41,9 @@ for (const phi of [0.8, 1]) {
   // el libro, con matrices: el ángulo entre los dos finales
   const X = (a) => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]], Y = (a) => [[Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)]], por = (A, B) => A.map((f) => [0, 1, 2].map((j) => f[0] * B[0][j] + f[1] * B[1][j] + f[2] * B[2][j]));
   for (const g of [90, 45, 10]) { const a = (g * Math.PI) / 180, P = por(Y(a), X(a)), Q = por(X(a), Y(a)); let t = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) t += P[i][j] * Q[i][j]; ver(`libro, giros de ${g} grados`, N.desorden(a), Math.acos((t - 1) / 2), 1e-9); } }
+// capítulo 1: el abanico del CO2, contra Python
+{ const x = require("fs").readFileSync(__dirname + "/../datos/co2.csv", "utf8").trim().split("\n").slice(1).map((l) => +l.split(",")[1]), J = require("./cap01.json");
+  for (const n of [1, 6, 12, 18, 24, 36]) ver(`CO2, largo en ${n} meses`, N.flecha(N.ventanas(x, n, 1), 0.3).largo, J.largo[n], 0.0051); ver("CO2, giro en 12 meses", N.flecha(N.ventanas(x, 12, 1), 0.3).angulo / 0.3, J.giro_en_ppm[12], 0.051); }
 // los números que se muestran
 for (const [x, d, t] of [[-0.2, , "−0,20"], [-0.198, , "−0,20"], [-0.001, , "0,00"], [0, , "0,00"], [-0.4, 0, "0"], [-0.6, 0, "−1"], [1.255, 1, "1,3"], [-0.04, 1, "0,0"], [12.5, 2, "12,50"]]) {
   const ok = N.num(x, d) === t; if (!ok) fallas++; console.log((ok ? "bien " : "FALLA") + ` se escribe ${x}: ${N.num(x, d)}`); }

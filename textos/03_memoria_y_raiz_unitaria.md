@@ -41,7 +41,8 @@ sabemos porque la serie la fabricamos nosotros. Con datos reales hay que estimar
 
 ## Del camino a la flecha
 
-Una serie se dibuja casi siempre como un camino que sube y baja. Vamos a dibujarla de otra manera: como una flecha que gira.
+Una serie se dibuja casi siempre como un camino que sube y baja. Vamos a dibujarla como en el
+[capítulo 1](01_una_serie_es_un_camino.html): como una flecha que gira. Si empezaste por acá, esto alcanza.
 
 La regla es una sola. La flecha arranca apuntando a la derecha. Cada vez que la serie se aleja una unidad de donde empezó, la flecha gira un poco; si vuelve, la flecha
 vuelve. Cuánto gira por unidad lo elegimos nosotros, y lo vamos a llamar la **sonda**, *s*.
