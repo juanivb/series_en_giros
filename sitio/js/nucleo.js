@@ -107,6 +107,14 @@
     const v = porReloj(x, dura, K);
     return Array.from({ length: E }, (_, i) => { const a = Math.round((i * x.length) / E), b = Math.round(((i + 1) * x.length) / E), w = v.filter((q) => q.ini >= a && q.fin <= b), z = flecha(w.map((q) => q.d), s); return { a, b, d: w.map((q) => q.d), z, apertura: abertura(z.largo, s) / (w.reduce((c, q) => c + q.dura, 0) / w.length) }; });
   }
+  // Muchas historias de la misma regla: M filas de T días, con memoria phi y dispersión 1 desde el primer día.
+  function gente(M, T, semilla, phi) {
+    const q = Math.sqrt(1 - phi * phi); return golpes(M, T, semilla, "parejos").map((r) => { for (let t = 1; t < T; t++) r[t] = phi * r[t - 1] + q * r[t]; return r; });
+  }
+  // Cuántos datos sueltos valen n datos con memoria phi, para conocer el promedio.
+  function valePor(n, phi) { let a = 0, p = 1; for (let h = 1; h < n; h++) { p *= phi; a += (1 - h / n) * p; } return n / (1 + 2 * a); }
+  // De todo lo que varía una tabla (una fila por historia), qué parte es diferencia entre los promedios de las filas.
+  function entre(filas) { const m = (v) => v.reduce((a, q) => a + q, 0) / v.length, todo = filas.flatMap((f) => Array.from(f)), g = m(todo); return m(filas.map((f) => (m(Array.from(f)) - g) ** 2)) / m(todo.map((q) => (q - g) ** 2)); }
   // Flecha promedio de una lista de desplazamientos: gira s radianes por unidad.
   function flecha(desplazamientos, s) {
     let c = 0, k = 0;
@@ -148,6 +156,6 @@
     const t = x.toFixed(d === undefined ? 2 : d);
     return (Number(t) === 0 ? t.replace("-", "") : t).replace(".", ",").replace("-", "−");
   }
-  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, regla, filtro, raizCuadrados, porFlecha, correlacion, porReloj, epocas, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
+  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, regla, filtro, raizCuadrados, porFlecha, correlacion, porReloj, epocas, gente, valePor, entre, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
   if (typeof module !== "undefined" && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(typeof window !== "undefined" ? window : globalThis);

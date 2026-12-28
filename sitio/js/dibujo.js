@@ -10,11 +10,11 @@
     return e;
   }
   let serial = 0;
-  // Un mando deslizante con su rótulo y su valor.
+  // Un mando deslizante con su rótulo y su valor. dec: cuántos decimales, o una función que escribe el valor.
   function deslizador(caja, rotulo, min, max, paso, valor, dec, alCambiar) {
     const id = "m" + ++serial, i = el("input", { type: "range", id, min, max, step: paso }), o = el("output", { for: id });
     i.value = valor;
-    const mostrar = () => (o.textContent = num(+i.value, dec));
+    const mostrar = () => (o.textContent = typeof dec === "function" ? dec(+i.value) : num(+i.value, dec));
     i.addEventListener("input", () => { mostrar(); alCambiar(true); });
     caja.appendChild(el("div", { class: "mando" }, [el("label", { for: id, texto: rotulo }), o, i])); mostrar();
     return { get v() { return +i.value; }, set v(x) { i.value = x; mostrar(); } };
@@ -55,7 +55,7 @@
   function ejes(L, o) {
     const { g, w, h } = L, iz = o.iz === undefined ? 34 : o.iz, de = o.de || 10, ar = o.ar || 8, ab = o.ab || 20;
     const X = (t) => iz + ((t - o.x0) / (o.x1 - o.x0)) * (w - iz - de), Y = (v) => h - ab - ((v - o.y0) / (o.y1 - o.y0)) * (h - ar - ab);
-    for (const v of o.marcasY || []) { trazo(g, [[iz, Y(v)], [w - de, Y(v)]], color("linea"), 1); texto(g, num(v, o.decY || 0), iz - 6, Y(v) + 4, "right"); }
+    for (const v of o.marcasY || []) { trazo(g, [[iz, Y(v)], [w - de, Y(v)]], color("linea"), 1); texto(g, o.rotY ? o.rotY(v) : num(v, o.decY || 0), iz - 6, Y(v) + 4, "right"); }
     for (const t of o.marcasX || []) texto(g, o.rotX ? o.rotX(t) : String(t), X(t), h - 4, t === o.x0 ? "left" : t === o.x1 ? "right" : "center");
     return { X, Y };
   }

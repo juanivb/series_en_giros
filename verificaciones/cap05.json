@@ -1,0 +1,144 @@
+{
+ "flechas": {
+  "uno": 0.78,
+  "todos_igual": 0.78,
+  "todos_distintos": 0.45,
+  "aperturas": [
+   1,
+   2.25,
+   3.25
+  ]
+ },
+ "disfraz": {
+  "100": 0.94,
+  "1000": 0.82
+ },
+ "vale_1000": {
+  "0.5": 333.8,
+  "0.9": 53.1,
+  "0.99": 5.6
+ },
+ "reales": {
+  "pi": {
+   "datos": 1000,
+   "memoria": -0.04,
+   "vale": 1074,
+   "media": 4.5,
+   "margen": 0.18
+  },
+  "nilo": {
+   "datos": 100,
+   "memoria": 0.51,
+   "vale": 33,
+   "media": 919.4,
+   "margen": 58.51
+  },
+  "desempleo": {
+   "datos": 203,
+   "memoria": 0.97,
+   "vale": 11,
+   "media": 5.9,
+   "margen": 0.87
+  }
+ },
+ "empresas": {
+  "nivel": {
+   "entre": 92.0,
+   "azar": 5,
+   "azar_95": 8.3,
+   "largo_todas": 0.78,
+   "largo_cada_una": [
+    0.98,
+    0.99,
+    0.98,
+    0.97,
+    0.97,
+    0.98,
+    0.99,
+    0.97,
+    0.99,
+    0.99,
+    0.98
+   ],
+   "angulos": [
+    -55,
+    5,
+    12,
+    -77,
+    16,
+    63,
+    -6,
+    -2,
+    54,
+    -3,
+    -7
+   ]
+  },
+  "pasos": {
+   "entre": 0.7,
+   "azar": 5,
+   "azar_95": 8.7,
+   "largo_todas": 0.79,
+   "largo_cada_una": [
+    0.53,
+    0.83,
+    0.81,
+    0.76,
+    0.72,
+    0.9,
+    0.84,
+    0.92,
+    0.77,
+    0.85,
+    0.73
+   ],
+   "angulos": [
+    7,
+    -3,
+    1,
+    -2,
+    6,
+    4,
+    -5,
+    6,
+    -3,
+    1,
+    3
+   ]
+  },
+  "nombres": [
+   "American Steel",
+   "Atlantic Refining",
+   "Chrysler",
+   "Diamond Match",
+   "General Electric",
+   "General Motors",
+   "Goodyear",
+   "IBM",
+   "US Steel",
+   "Union Oil",
+   "Westinghouse"
+  ],
+  "promedio": {
+   "American Steel": 6.8,
+   "Atlantic Refining": 61.8,
+   "Chrysler": 86.1,
+   "Diamond Match": 3.1,
+   "General Electric": 102.3,
+   "General Motors": 608.0,
+   "Goodyear": 41.9,
+   "IBM": 55.4,
+   "US Steel": 410.5,
+   "Union Oil": 47.6,
+   "Westinghouse": 42.9
+  }
+ },
+ "apuesta": {
+  "promedio": 13150,
+  "del_medio": 0.52,
+  "ganan": 14,
+  "por_ronda": 5.1,
+  "promedio_de_200": 1100,
+  "mas_rico": 54
+ }
+}

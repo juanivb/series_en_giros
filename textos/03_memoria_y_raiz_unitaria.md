@@ -158,7 +158,7 @@ mostraron que muchas series económicas que se trataban del primer modo parecía
 
 Hasta acá hicimos trampa: tuvimos 120 repeticiones de la misma historia. En la vida real hay una sola. No hay 120 economías argentinas ni 120 Nilos.
 
-El recurso es viejo y bueno: **cortar la única serie en ventanas**. Tomás todos los tramos de N pasos, y cada tramo te da una flecha: cuánto se alejó la serie en ese tramo.
+El recurso es viejo y bueno: **cortar la única serie en ventanas**. (Cuándo se puede es el tema del [capítulo 5](05_ergodicidad.html).) Tomás todos los tramos de N pasos, y cada tramo te da una flecha: cuánto se alejó la serie en ese tramo.
 Ésas son las repeticiones. Después agrandás N y mirás si el abanico se sigue abriendo.
 
 <div class="figura" data-figura="ventanas"></div>

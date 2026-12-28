@@ -132,7 +132,7 @@ Y la segunda acusa de más. Se la aplicamos a las mil series de la figura anteri
 
 **Parejo no es previsible.** Una moneda es lo más estacionario que hay, y no sirve para adivinar el próximo tiro. Lo que sí podés aprender del pasado es la regla.
 
-**Tampoco promete que una sola historia alcance.** Una serie puede tener una regla fija y no mostrártela nunca entera. De eso trata el capítulo 5.
+**Tampoco promete que una sola historia alcance.** Una serie puede tener una regla fija y no mostrártela nunca entera. De eso trata el [capítulo 5](05_ergodicidad.html).
 
 ## En resumen
 
