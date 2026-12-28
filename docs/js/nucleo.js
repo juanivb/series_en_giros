@@ -96,6 +96,17 @@
   // Lo mismo sin regla, con los W pasos anteriores: la raíz del promedio de los cuadrados y la raíz de la apertura de sus flechas. El lugar t usa los pasos t−W … t−1.
   const raizCuadrados = (v) => Math.sqrt(v.reduce((a, q) => a + q * q, 0) / v.length), porFlecha = (v, s) => Math.sqrt(abertura(flecha(v, s).largo, s));
   function correlacion(x, h) { const m = x.reduce((a, q) => a + q, 0) / x.length; let c = 0, v = 0; for (let t = 0; t < x.length; t++) { v += (x[t] - m) ** 2; if (t >= h) c += (x[t] - m) * (x[t - h] - m); } return c / v; }
+  // Relojes: dura[t] dice cuánto avanza el reloj en el paso t. Ventanas que arrancan en cada paso y terminan cuando el reloj avanzó K.
+  function porReloj(x, dura, K) {
+    const X = [0], T = [0], o = []; x.forEach((p, i) => { X.push(X[i] + p); T.push(T[i] + dura[i]); });
+    for (let t = 0, f = 0; t < x.length; t++) { while (f <= x.length && T[f] < T[t] + K - 1e-9) f++; if (f > x.length) break; o.push({ ini: t, fin: f, d: X[f] - X[t], dura: T[f] - T[t] }); }
+    return o;
+  }
+  // E épocas con la misma cantidad de pasos: en cada una, sus ventanas, la flecha promedio y la apertura por unidad de reloj.
+  function epocas(x, dura, K, s, E) {
+    const v = porReloj(x, dura, K);
+    return Array.from({ length: E }, (_, i) => { const a = Math.round((i * x.length) / E), b = Math.round(((i + 1) * x.length) / E), w = v.filter((q) => q.ini >= a && q.fin <= b), z = flecha(w.map((q) => q.d), s); return { a, b, d: w.map((q) => q.d), z, apertura: abertura(z.largo, s) / (w.reduce((c, q) => c + q.dura, 0) / w.length) }; });
+  }
   // Flecha promedio de una lista de desplazamientos: gira s radianes por unidad.
   function flecha(desplazamientos, s) {
     let c = 0, k = 0;
@@ -137,6 +148,6 @@
     const t = x.toFixed(d === undefined ? 2 : d);
     return (Number(t) === 0 ? t.replace("-", "") : t).replace(".", ",").replace("-", "−");
   }
-  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, regla, filtro, raizCuadrados, porFlecha, correlacion, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
+  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, regla, filtro, raizCuadrados, porFlecha, correlacion, porReloj, epocas, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
   if (typeof module !== "undefined" && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(typeof window !== "undefined" ? window : globalThis);

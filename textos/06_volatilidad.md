@@ -121,7 +121,7 @@ La última fila es un truco que conviene conocer. Si paso = volatilidad × golpe
 
 <p class="pie">Los pasos del euro. En color, la volatilidad según la regla, ajustada a estos mismos datos.</p>
 
-Funciona casi del todo. De las 60 correlaciones pasan el límite 7, cuando por casualidad serían unas 3, y la prueba ya no ve rachas. Es como cambiar de reloj. En una semana agitada pasan más cosas, así que se la cuenta como si durara más. De los relojes trata el capítulo 4.
+Funciona casi del todo. De las 60 correlaciones pasan el límite 7, cuando por casualidad serían unas 3, y la prueba ya no ve rachas. Es como cambiar de reloj. En una semana agitada pasan más cosas, así que se la cuenta como si durara más. De los relojes trata el [capítulo 4](04_estacionariedad_y_relojes.html).
 
 Lo que no desaparece son los días locos. Antes de dividir hay 75 que se mueven más de tres pasos típicos; después quedan 57, y con la campana serían 19. **Las rachas y los golpes enormes son dos cosas distintas**, y la regla explica sólo la primera.
 

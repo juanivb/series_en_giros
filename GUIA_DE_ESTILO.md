@@ -26,6 +26,7 @@ Todo número del texto sale de un script de `verificaciones/`.
 | flecha promedio | z; su largo es la dispersión y su ángulo, la tendencia |
 | apertura | −2·ln(largo)/s²; con golpes normales es la varianza |
 | abanico | todas las flechas juntas |
+| reloj | lo que mide cuánto dura un tramo: días, meses, páginas, volatilidad acumulada |
 | área | la panza del camino de dos series; positiva si la primera va antes |
 | altura | lo que la flecha promedio se despega del piso en la esfera; anota el orden |
 | respuesta | lo que queda de un golpe *h* pasos después; hace girar el abanico, y su cuadrado es lo que lo abre |
