@@ -34,7 +34,7 @@ Ahora probá los otros tres cambios, con tramos de 1 paso y con tramos de 10.
 | la dispersión | un abanico se abre más | se abre más |
 | la memoria de los pasos | **se ven iguales** | uno se abre mucho más |
 
-La última fila es la más traicionera. De a un paso, las dos mitades son idénticas: los mismos tamaños y la misma tendencia. Pero en la segunda los pasos se empujan unos a otros, y eso se nota recién en tramos largos. A los 10 pasos la apertura es 10 en una mitad y 32,5 en la otra. Por eso hay que mirar **todos los largos**.
+La última fila es la más traicionera. De a un paso, las dos mitades son idénticas: los mismos tamaños y la misma tendencia. Pero en la segunda los pasos se empujan unos a otros, y eso se nota recién en tramos largos. A los 10 pasos la apertura es 10 en una mitad y 32,5 en la otra. Por eso hay que mirar **tramos de todos los largos**.
 
 <div class="definicion">
 <p><strong>Con la cuenta.</strong> Una serie tiene pasos estacionarios si las probabilidades de varios pasos seguidos no dependen de la fecha en que empiezan, sean cuantos sean.</p>
@@ -43,7 +43,7 @@ La última fila es la más traicionera. De a un paso, las dos mitades son idént
 
 En la práctica se suele pedir menos: que no cambien el promedio, la varianza y las correlaciones. Eso se llama estacionariedad **débil**, y la de arriba, **estricta**.
 
-Hay además dos escalones. Si lo que no cambia es la regla de los pasos, los estacionarios son los pasos. Si tampoco cambia la de los valores, la serie entera es estacionaria, y entonces su abanico se frena, como en el [capítulo 3](03_memoria_y_raiz_unitaria.html). Un paseo al azar cumple lo primero y no lo segundo.
+Hay además dos escalones. Si lo que no cambia es la regla de los pasos, los estacionarios son los pasos. Si tampoco cambia la de los valores, la serie entera es estacionaria, y entonces su abanico se frena. Es la que en el [capítulo 3](03_memoria_y_raiz_unitaria.html) llamamos estable. Un paseo al azar cumple lo primero y no lo segundo.
 
 ## Un reloj que ya conocés
 
@@ -61,9 +61,11 @@ Ojo, que el reloj de un año arregla las estaciones y no la tendencia. Hasta 196
 
 ## Un reloj que no está en la pared
 
-En el [capítulo 6](06_volatilidad.html) vamos a ver que el euro tiene épocas calmas y épocas agitadas. En una semana de crisis pasan más cosas que en un mes tranquilo. ¿Y si la contamos como si durara más?
+El euro tiene épocas calmas y épocas agitadas, como las rachas del [capítulo 2](02_ruido_blanco_y_paseo_al_azar.html). En una semana de crisis pasan más cosas que en un mes tranquilo. ¿Y si la contamos como si durara más?
 
-La idea es vieja: la propusieron Mandelbrot y Taylor en 1967 y Clark en 1973. Cada día avanza el reloj según lo movido que se esperaba que fuera. La unidad es un día típico. El día más agitado, en diciembre de 2008, vale por 6,4; el más calmo, por 0,22.
+La idea es vieja: la propusieron Mandelbrot y Taylor en 1967 y Clark en 1973. Cada día avanza el reloj según lo movido que se esperaba que fuera. A lo movida que está una serie en cada momento se la llama **volatilidad**, y hay una regla para anticiparla, que vamos a ver en el [capítulo 6](06_volatilidad.html). Por ahora alcanza con esto: después de días movidos, espera otro día movido.
+
+La unidad es un día típico. El día más agitado, en diciembre de 2008, vale por 6,4; el más calmo, por 0,22.
 
 <div class="figura" data-figura="euro"></div>
 
@@ -91,7 +93,7 @@ Con el euro se puede probar lo tercero. Aprendimos la regla sólo con la primera
 
 Si el reloj corre el doble de rápido, en el mismo rato entran el doble de pasos. Entonces se duplican **las dos cosas**: el giro y la apertura. Si cambió una sola, no hay reloj que lo arregle.
 
-El producto de Estados Unidos es un buen ejemplo. Desde 1984 su varianza es 4,5 veces menor. ¿La economía empezó a ir más lento? Si fuera eso, también habría crecido 4,5 veces menos. Pero pasó de crecer 0,86 % por trimestre a 0,78 %, casi lo mismo. **No fue un reloj más lento. Fueron pasos más parejos.**
+El producto de Estados Unidos es un buen ejemplo. Desde 1984 su varianza es 4,5 veces menor. ¿La economía empezó a ir más lento? Si fuera eso, también habría crecido 4,5 veces menos. Pero pasó de crecer 0,86 % por trimestre a 0,78 %, casi lo mismo. **No fue un reloj más lento. Fueron sacudidas más chicas.**
 
 ¿Y el euro? Casi no tiene tendencia, así que su giro no ayuda. Con estos datos no se puede saber si en 2008 hubo más pasos o pasos más grandes: el abanico es el mismo.
 
@@ -101,7 +103,7 @@ Falta la sorpresa. Dijimos que, por días, el euro tiene épocas muy distintas. 
 
 <div class="figura" data-figura="fija"></div>
 
-<p class="pie">Series simuladas, tan largas como la del euro. La primera opción usa la regla de la volatilidad del capítulo 6, siempre la misma, del primer día al último.</p>
+<p class="pie">Series simuladas, tan largas como la del euro. La primera opción usa una regla de volatilidad como la del euro, siempre la misma, del primer día al último.</p>
 
 Apretá «Otra historia» varias veces. La regla no cambia nunca, y las épocas dan distintas igual. En mil simulaciones, la mitad de las veces hubo más de 2,5 veces entre la más cerrada y la más abierta. El 46 % de las veces la diferencia fue como la del euro, o mayor.
 

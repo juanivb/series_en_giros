@@ -93,9 +93,9 @@ dueño, y el consumo, el perro.
 
 <div class="figura" data-figura="consumo"></div>
 
-<p class="pie">Arriba, las dos series en logaritmos y lo que las separa. Abajo, la apertura medida con ventanas, contra la de un solo trimestre.</p>
+<p class="pie">Arriba, las dos series en logaritmos y lo que las separa. Abajo, la apertura medida con tramos, contra la de un solo trimestre.</p>
 
-Con datos de 1959 a mediados de 1981, el dibujo es el de una pareja atada. En ventanas de 16 trimestres, el consumo se abre 22,6 veces lo de uno; lo que lo separa del ingreso, 4,0. La prueba
+Con datos de 1959 a mediados de 1981, el dibujo es el de una pareja atada. En tramos de 16 trimestres, el consumo se abre 22,6 veces lo de uno; lo que lo separa del ingreso, 4,0. La prueba
 dice lo mismo: da −3,51 y el valor crítico es −3,41. Se descarta que anden sueltas.
 
 Ahora agregá los años que siguen, hasta 2009. La prueba da −2,54 y ya no descarta nada.

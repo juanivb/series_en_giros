@@ -10,7 +10,7 @@ Con una moneda no pasa. Da igual que cien personas la tiren una vez o que una pe
 
 **Muchas historias cortas y una sola larga no siempre cuentan lo mismo.** Cuando sí, la serie se llama **ergódica**.
 
-Parece un tema de filósofos, y es de lo más práctico. En el [capítulo 3](03_memoria_y_raiz_unitaria.html) teníamos una sola serie. La cortamos en ventanas y usamos cada una como si fuera otra historia. ¿Con qué derecho?
+Parece un tema de filósofos, y es de lo más práctico. En el [capítulo 3](03_memoria_y_raiz_unitaria.html) teníamos una sola serie. La cortamos en tramos y usamos cada uno como si fuera otra historia. ¿Con qué derecho?
 
 ## Estacionaria no alcanza
 

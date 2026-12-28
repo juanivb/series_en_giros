@@ -77,13 +77,13 @@ Esa flecha promedio es la protagonista del libro. La vamos a llamar **z**.
 
 ## Con datos reales: un abanico que se cierra
 
-¿De dónde sacamos muchas flechas, si tenemos una sola serie? Cortándola en pedazos. Tomamos todos los pedazos de seis meses: de enero a julio, de febrero a agosto, y así. Cada uno sube o baja algo, y eso da una flecha.
+¿De dónde sacamos muchas flechas, si tenemos una sola serie? Cortándola en **tramos**. Tomamos todos los tramos de seis meses: de enero a julio, de febrero a agosto, y así. Cada uno sube o baja algo, y eso da una flecha.
 
 <div class="figura" data-figura="anio"></div>
 
-<p class="pie">A la izquierda, una flecha por cada pedazo y la flecha promedio. A la derecha, cuánto mide el promedio según el largo de los pedazos. Sonda: 0,3, o sea 17 grados por unidad.</p>
+<p class="pie">A la izquierda, una flecha por cada tramo y la flecha promedio. A la derecha, cuánto mide el promedio según el largo de los tramos. Sonda: 0,3, o sea 17 grados por unidad.</p>
 
-Con pedazos de 6 meses hay desacuerdo: el 53 % sube y el resto baja, y la flecha promedio mide 0,42. Ahora llevalo a 12 meses. **El abanico se cierra**: el 98 % sube, y casi todos en la misma medida. La flecha mide 0,98. Seguí hasta 18 y se
+Con tramos de 6 meses hay desacuerdo: el 53 % sube y el resto baja, y la flecha promedio mide 0,42. Ahora llevalo a 12 meses. **El abanico se cierra**: el 98 % sube, y casi todos en la misma medida. La flecha mide 0,98. Seguí hasta 18 y se
 abre otra vez, hasta 0,41. En 24 se vuelve a cerrar.
 
 Lo que estás viendo son las estaciones. En primavera y verano del hemisferio norte las plantas crecen y sacan dióxido de carbono del aire; en otoño e invierno lo devuelven. Entre mayo y octubre baja 5,5 unidades, en promedio.
@@ -99,11 +99,11 @@ de bien. La ventaja es verlas juntas.
 
 **La flecha da vueltas.** Con una sonda grande, subir mucho y no subir nada pueden verse igual. Antes de creerle a un abanico, probá con una sonda más chica.
 
-**Mira las puntas, no el medio.** La flecha de un pedazo guarda cuánto se movió la serie entre el principio y el final. Si en el medio subió hasta el cielo y volvió, no se entera.
+**Mira las puntas, no el medio.** La flecha de un tramo guarda cuánto se movió la serie entre el principio y el final. Si en el medio subió hasta el cielo y volvió, no se entera.
 
 **Una flecha corta no dice por qué.** El desacuerdo puede venir del azar, de las estaciones o de que la serie cambió con los años. Acá supimos que eran las estaciones porque el abanico se cierra a los 12 meses, y no por verlo abierto a los 6.
 
-**Los pedazos se pisan.** El que va de enero a julio y el que va de febrero a agosto comparten cinco meses. Son muchas flechas, pero no son independientes.
+**Los tramos se pisan.** El que va de enero a julio y el que va de febrero a agosto comparten cinco meses. Son muchas flechas, pero no son independientes.
 
 ## En resumen
 
@@ -123,7 +123,7 @@ queremos saber cuál se mueve primero, el [capítulo 7](07_antes_y_despues.html)
 1. En «Armá tu serie», hacé dos caminos distintos que dejen la flecha en el mismo lugar. ¿Qué tienen en común?
 2. ¿Cuántos pasos «Sube» hacen falta para que la flecha vuelva a apuntar a la derecha?
 3. En el promedio, abrí las flechas a 180 grados y después a 360. ¿Cuánto mide en cada caso?
-4. Un kiosco vende mucho los lunes y poco los demás días. Si cortás la serie diaria en pedazos, ¿con qué largo se cierra el abanico?
+4. Un kiosco vende mucho los lunes y poco los demás días. Si cortás la serie diaria en tramos, ¿con qué largo se cierra el abanico?
 5. Si mezclás los números de la lotería de todo el año, ¿se pierde algo?
 
 <details>
@@ -138,7 +138,7 @@ queremos saber cuál se mueve primero, el [capítulo 7](07_antes_y_despues.html)
 </details>
 
 <div class="nota">
-<p><strong>Nota técnica.</strong> La flecha de una serie es e<sup>i·s·(x<sub>t</sub> − x<sub>0</sub>)</sup>, y z es el promedio de esas flechas. Con pedazos de una serie, es la función característica empírica de los cambios a <em>N</em> meses. Si los cambios
+<p><strong>Nota técnica.</strong> La flecha de una serie es e<sup>i·s·(x<sub>t</sub> − x<sub>0</sub>)</sup>, y z es el promedio de esas flechas. Con tramos de una serie, es la función característica empírica de los cambios a <em>N</em> meses. Si los cambios
 son normales con media <em>m</em> y varianza <em>v</em>, su ángulo es <em>s·m</em> y su largo, e<sup>−s²v/2</sup>.</p>
 <p>Leer un camino por lo que le hace a algo que arrastra, en vez de por sus valores, es una idea con nombre: el <em>desarrollo</em> de un camino. Viene de Chen (1957) y está en la base de la teoría de <em>rough paths</em> de Lyons (1998). El promedio de los desarrollos es la función
 característica de caminos de Chevyrev y Lyons (2016). Este libro usa la versión más chica de esa idea, con una flecha en el círculo y, en el capítulo 7, en la esfera, y la explica con las preguntas de la econometría.</p>

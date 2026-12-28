@@ -41,25 +41,19 @@ sabemos porque la serie la fabricamos nosotros. Con datos reales hay que estimar
 
 ## Del camino a la flecha
 
-Una serie se dibuja casi siempre como un camino que sube y baja. Vamos a dibujarla como en el
-[capítulo 1](01_una_serie_es_un_camino.html): como una flecha que gira. Si empezaste por acá, esto alcanza.
-
-La regla es una sola. La flecha arranca apuntando a la derecha. Cada vez que la serie se aleja una unidad de donde empezó, la flecha gira un poco; si vuelve, la flecha
-vuelve. Cuánto gira por unidad lo elegimos nosotros, y lo vamos a llamar la **sonda**, *s*.
+Pongamos ahora la flecha del [capítulo 1](01_una_serie_es_un_camino.html) al lado del camino. Arranca apuntando a la derecha, gira cuando la serie se aleja de donde empezó y vuelve si la serie vuelve. Cuánto gira por unidad es la **sonda**, *s*.
 
 <div class="figura" data-figura="flecha"></div>
 
 <p class="pie">Una serie y su flecha. Arrastrá el tiempo y mirá las dos a la vez: la flecha gira hacia arriba cuando la serie sube y hacia abajo cuando baja.</p>
 
-Parece un cambio de ropa, y con una sola serie lo es. Pero la flecha tiene algo que el camino no tiene: **siempre mide lo mismo**. Por grande que sea un golpe, la flecha
-sólo puede girar; no puede irse de la hoja. Eso va a importar cuando pongamos muchas juntas.
+Acordate de que la flecha **siempre mide lo mismo**. Por grande que sea un golpe, sólo puede girar; no puede irse de la hoja. En un rato eso va a importar mucho.
 
 ## El abanico
 
-Imaginá que la misma historia se repite 120 veces: mismo punto de partida, mismas reglas, otros golpes. Son 120 caminos, y por lo tanto 120 flechas.
+Hasta ahora sacamos las flechas de cortar una serie en tramos. Para entender qué hace la memoria conviene un lujo que la vida real no da: repetir la misma historia 120 veces, con el mismo punto de partida, las mismas reglas y otros golpes. Son 120 caminos, y por lo tanto 120 flechas.
 
-Ahora promediamos las flechas. Si todas apuntan parecido, el promedio es una flecha larga, casi de largo 1. Si apuntan para cualquier lado, se cancelan y el promedio es
-una flecha corta. Esa flecha promedio es **z**, y su largo mide cuán cerrado está el abanico.
+Su promedio es **z**. Si el abanico está cerrado, z es larga, casi de largo 1; cuanto más se abre, más corta.
 
 <div class="figura" data-figura="abanicos"></div>
 
@@ -80,7 +74,7 @@ x<sub>t</sub> − x<sub>t−1</sub>, sí son estables.</p>
 <p><strong>Con el dibujo.</strong> Una serie tiene raíz unitaria si su abanico no deja de abrirse.</p>
 </div>
 
-En el paseo al azar la flecha promedio se acorta **siempre en la misma proporción**: con la sonda en 0,2, cada paso le saca un 2 %. Según la cuenta, a los 10 pasos mide 0,82; a los 40, 0,45;
+En el paseo al azar la flecha promedio se acorta **siempre en la misma proporción**, como en el [capítulo 2](02_ruido_blanco_y_paseo_al_azar.html): con la sonda en 0,2, cada paso le saca un 2 %. Según la cuenta, a los 10 pasos mide 0,82; a los 40, 0,45;
 a los 120, 0,09. La de memoria 0,8, en cambio, llega a 0,95 en unos pocos pasos y se queda ahí. Con 120 series vas a ver valores que tiemblan alrededor de ésos.
 
 ### De dónde sale ese número
@@ -111,7 +105,7 @@ O sea: **si la respuesta se apaga, el abanico se frena; si no se apaga nunca, no
 respuesta puede apagarse tan despacio que las áreas igual suman sin límite.
 
 El área total tiene además otro uso: es la varianza del error que cometés si pronosticás a N pasos. Con dos clases de golpes, cada una tendría sus cuadrados. Repartir el total
-entre las dos se llama **descomposición de varianza**, y también está en el [capítulo 9](09_golpes_y_respuestas.html).
+entre las dos se llama **descomposición de varianza**, y la vamos a usar en el [capítulo 9](09_golpes_y_respuestas.html).
 
 ### Cuando hay golpes enormes
 
@@ -156,14 +150,14 @@ mostraron que muchas series económicas que se trataban del primer modo parecía
 
 ## Con una sola serie
 
-Hasta acá hicimos trampa: tuvimos 120 repeticiones de la misma historia. En la vida real hay una sola. No hay 120 economías argentinas ni 120 Nilos.
+Se terminó el lujo. No hay 120 economías argentinas ni 120 Nilos: hay una sola historia.
 
-El recurso es viejo y bueno: **cortar la única serie en ventanas**. (Cuándo se puede es el tema del [capítulo 5](05_ergodicidad.html).) Tomás todos los tramos de N pasos, y cada tramo te da una flecha: cuánto se alejó la serie en ese tramo.
+Entonces volvemos al recurso del capítulo 1, **cortarla en tramos**. (Cuándo se puede es el tema del [capítulo 5](05_ergodicidad.html).) Cada tramo de N pasos te da una flecha: cuánto se alejó la serie en ese tramo.
 Ésas son las repeticiones. Después agrandás N y mirás si el abanico se sigue abriendo.
 
 <div class="figura" data-figura="ventanas"></div>
 
-<p class="pie">Arriba, la serie, con una ventana marcada. Abajo a la izquierda, las flechas de todas las ventanas de ese largo. A la derecha, la apertura medida contra la de un
+<p class="pie">Arriba, la serie, con un tramo marcado. Abajo a la izquierda, las flechas de todos los tramos de ese largo. A la derecha, la apertura medida contra la de un
 solo paso; la recta es un paseo al azar puro.</p>
 
 Elegí las dos series reales.
@@ -197,8 +191,7 @@ mueven como un paseo al azar.
 **Una flecha corta no es una raíz unitaria.** Volvé al abanico, dejá la memoria en 0,8 y subí la sonda a 1. La flecha promedio de la serie estable queda cortísima: tiembla
 alrededor de 0,25. Pero es lo mismo a los 10 pasos, a los 40 y a los 120. Lo que importa no es cuánto mide, sino **si sigue cayendo**.
 
-**Las vueltas de más.** Una flecha que dio una vuelta entera apunta igual que una que no se movió. Con la sonda en 0,2 eso pasa al alejarse 31 unidades. Con una sonda más
-grande pasa enseguida, y el abanico deja de decir algo claro. Conviene empezar con una sonda chica.
+**Las vueltas de más.** Son las del capítulo 1. Con la sonda en 0,2 la vuelta entera llega al alejarse 31 unidades. Con una sonda más grande llega enseguida, y el abanico deja de decir algo claro.
 
 **El piso.** Con 120 flechas, el promedio nunca baja mucho de 0,08, aunque apunten a cualquier lado: es el azar de tener pocas. Cuando la flecha llega a ese piso, dejó de
 informar.
@@ -212,6 +205,8 @@ informar.
 Con memoria 0,8 las dos curvas se separan en 5 pasos. Con 0,95 hacen falta 17; con 0,98, 41; con 0,99, 81. Con pocos datos, ninguna herramienta las distingue bien. En una
 simulación nuestra con 100 datos y memoria 0,95, la prueba de Dickey y Fuller sólo descarta la raíz unitaria el 13 % de las veces; con 250 datos, el 48 %; con 500, el 97 %.
 Cuando una prueba «no descarta» la raíz unitaria, eso no quiere decir que la haya.
+
+Medir más seguido no ayuda, igual que con la tendencia en el capítulo 2. Con cien años de datos y una memoria de 0,95 por año, la prueba la descarta una de cada siete veces, sean datos anuales o mensuales. Hacen falta más años, y no más datos (Shiller y Perron, 1985).
 
 **Un escalón se disfraza.** En 1899 el Nilo bajó de golpe: pasó de un promedio de 1098 a uno de 850. Una serie estable con un escalón en el medio tiene un golpe que no se
 olvidó, y su abanico se abre un poco más de lo que debería. Con el Nilo entero, la apertura a los 20 años es 1,6; desde 1899, es 1,0. Perron (1989) mostró que ignorar un
@@ -253,11 +248,11 @@ hay que decidir, se usa una prueba, y mejor si son dos.
 
 <div class="nota">
 <p><strong>Nota técnica.</strong> La flecha de una serie es e<sup>i·s·(x<sub>N</sub> − x<sub>0</sub>)</sup>, y z es su promedio: la función característica del
-desplazamiento, un objeto conocido desde hace un siglo. En el resto del libro cada paso va a ser un cuaternión que gira medio ángulo, así que esta sonda <em>s</em> es la mitad
-de la <em>ξ</em> de otros textos. Acá no se nota, porque sobre un círculo el orden de los giros no importa. En el <a href="07_antes_y_despues.html">capítulo 7</a> va a importar, y ahí vamos a necesitar la esfera.</p>
+desplazamiento, un objeto conocido desde hace un siglo. En el <a href="07_antes_y_despues.html">capítulo 7</a> cada paso va a ser un cuaternión, que gira medio ángulo, así que esta sonda <em>s</em> es la mitad
+de la <em>ξ</em> de otros textos. Acá no se nota, porque sobre un círculo el orden de los giros no importa. Allá sí, y por eso vamos a necesitar la esfera.</p>
 <p>La fórmula del largo supone golpes independientes, con distribución normal de varianza 1, y series que arrancan todas en cero. Los golpes «enormes» son de Cauchy con
 escala 0,1. En ese caso el largo es e<sup>−s·E</sup>, donde E es 0,1·N en el paseo y se frena en 0,1/(1 − φ) en la serie que olvida.</p>
-<p>Las dos series simuladas de la figura de las ventanas se eligieron entre 300 por ser las que más se parecen a lo que predice la cuenta. Con una sola serie de 200 pasos, lo común es apartarse un cuarto o un tercio.</p>
+<p>Las dos series simuladas de la figura de los tramos se eligieron entre 300 por ser las que más se parecen a lo que predice la cuenta. Con una sola serie de 200 pasos, lo común es apartarse un cuarto o un tercio.</p>
 </div>
 
 ## Para seguir leyendo
@@ -265,6 +260,7 @@ escala 0,1. En ese caso el largo es e<sup>−s·E</sup>, donde E es 0,1·N en el
 - D. A. Dickey y W. A. Fuller (1979), «Distribution of the Estimators for Autoregressive Time Series with a Unit Root», *Journal of the American Statistical Association* 74.
 - C. R. Nelson y C. I. Plosser (1982), «Trends and Random Walks in Macroeconomic Time Series», *Journal of Monetary Economics* 10.
 - A. W. Lo y A. C. MacKinlay (1988), «Stock Market Prices Do Not Follow Random Walks», *Review of Financial Studies* 1.
+- R. J. Shiller y P. Perron (1985), «Testing the random walk hypothesis: power versus frequency of observation», *Economics Letters* 18.
 - P. Perron (1989), «The Great Crash, the Oil Price Shock, and the Unit Root Hypothesis», *Econometrica* 57.
 - G. W. Cobb (1978), «The Problem of the Nile», *Biometrika* 65. De ahí viene el escalón del Nilo.
 

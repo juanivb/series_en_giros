@@ -24,6 +24,8 @@ frases += [f"cada paso le saca un {n(100 * (1 - J['proporcion_por_paso_s02']), 0
     f"las áreas son 1; {n(.8**2, 2)}; {n(.8**4, 2)}; {n(.8**6, 2)}", f"el total no pasa de {n(1 / (1 - .64), 1)}", f"= {n(1 / (1 - .25), 2)}. Con tres golpes ya va por {n(1 + .25 + .0625, 2)}"]
 for k in ("adf_nilo", "adf_pbi", "adf_pasos_pbi"): frases.append(f"| {n(J[k]['estadistico'], 2)} | {n(J[k]['critico5'], 2)} |")
 mal = [f for f in frases if f not in T]
+U = json.loads((R / "cap02.json").read_text())["raiz_unitaria"]  # la prueba con datos anuales y mensuales
+if "una de cada siete veces, sean datos anuales o mensuales" not in T or any(abs(U[k] / 100 - 1 / 7) > .015 for k in ("100x1", "100x12")): mal.append("la prueba no descarta una de cada siete veces")
 for f in mal: print("NO ESTÁ:", f)
 print(f"{len(frases) - len(mal)} de {len(frases)} frases coinciden con lo calculado")
 raise SystemExit(bool(mal))

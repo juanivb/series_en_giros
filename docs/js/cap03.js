@@ -118,7 +118,7 @@
       paseo: { x: sim(1, 171), c: "queda", paso: "pasos", rot: String, marcas: [0, 50, 100, 150, 200] },
     };
     const m = mandos(caja), cual = D.opciones(m, "Serie", [["nilo", "Caudal del Nilo, 1871–1970"], ["pbi", "Producto de EE. UU., 1959–2009 (log)"], ["estable", "Simulada, φ = 0,8"], ["paseo", "Simulada, paseo al azar"]], () => dibujar());
-    const n = D.deslizador(m, "Largo de la ventana N", 1, MAX, 1, 8, 0, () => dibujar());
+    const n = D.deslizador(m, "Largo del tramo N", 1, MAX, 1, 8, 0, () => dibujar());
     const a = D.lienzo(170), b = D.lienzo(220), c = D.lienzo(220), dice = D.el("p", { class: "rotulo", "aria-live": "polite" });
     caja.append(a, dice, D.el("div", { class: "dos desparejo" }, [b, c]));
     function dibujar() {
@@ -131,8 +131,8 @@
       L = D.abrir(c); E = D.ejes(L, { x0: 0, x1: MAX, y0: 0, y1: tope, marcasX: [1, 5, 10, 15, 20], marcasY: [0, 10, 20] });
       D.trazo(L.g, [[E.X(1), E.Y(1)], [E.X(MAX), E.Y(MAX)]], col("suave"), 1.5, 1, [6, 4]); D.texto(L.g, "paseo al azar puro", E.X(13), E.Y(13) + 18, "left");
       D.trazo(L.g, ap.map((v, i) => [E.X(i + 1), E.Y(v)]), tono, 2.5); D.punto(L.g, E.X(k), E.Y(ap[k - 1]), 5, tono); D.texto(L.g, "apertura", E.X(0) + 4, 14);
-      dice.textContent = `${d.length} ventanas de ${k} ${k === 1 ? f.paso.replace(/s$/, "") : f.paso}. Apertura: ${num(ap[k - 1], 1)} veces la de un solo paso (un paseo puro daría ${k}).`;
-      a.setAttribute("aria-label", "La serie elegida, con una ventana marcada"); b.setAttribute("aria-label", `Flechas de las ventanas; el promedio mide ${num(z.largo)}`); c.setAttribute("aria-label", `Apertura según el largo de la ventana: 1 con un paso, ${num(ap[MAX - 1], 1)} con ${MAX}. ${dice.textContent}`);
+      dice.textContent = `${d.length} tramos de ${k} ${k === 1 ? f.paso.replace(/s$/, "") : f.paso}. Apertura: ${num(ap[k - 1], 1)} veces la de un solo paso (un paseo puro daría ${k}).`;
+      a.setAttribute("aria-label", "La serie elegida, con un tramo marcado"); b.setAttribute("aria-label", `Flechas de los tramos; el promedio mide ${num(z.largo)}`); c.setAttribute("aria-label", `Apertura según el largo del tramo: 1 con un paso, ${num(ap[MAX - 1], 1)} con ${MAX}. ${dice.textContent}`);
     }
     return dibujar;
   });

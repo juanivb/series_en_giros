@@ -73,8 +73,8 @@
     D.texto(L.g, "verde antes", E.X(-H) - 4, 12, "left"); D.texto(L.g, "violeta antes", E.X(H) + 6, 12, "right");
     L = D.abrir(b); E = D.ejes(L, { x0: 2, x1: 12, y0: -tope, y1: tope, marcasX: [2, 4, 6, 8, 10, 12], marcasY: [-tope / 2, 0, tope / 2], decY: tope % 2 ? 1 : 0 });
     if (banda) { L.g.save(); L.g.globalAlpha = 0.22; L.g.fillStyle = col("gris"); L.g.beginPath(); banda.forEach((v, i) => (i ? L.g.lineTo(E.X(i + 2), E.Y(v)) : L.g.moveTo(E.X(2), E.Y(v)))); [...banda].reverse().forEach((v, i) => L.g.lineTo(E.X(12 - i), E.Y(-v))); L.g.closePath(); L.g.fill(); L.g.restore(); }
-    D.trazo(L.g, areas.map((v, i) => [E.X(i + 2), E.Y(v)]), col("tinta"), 2.5); areas.forEach((v, i) => D.punto(L.g, E.X(i + 2), E.Y(v), 4, col(Math.abs(v) <= (banda ? banda[i] : 0.005) ? "gris" : v > 0 ? "uno" : "dos"))); D.texto(L.g, "área, según el largo de la ventana", E.X(2) + 4, 12);
-    a.setAttribute("aria-label", "Correlación corrida entre las dos series, de seis pasos antes a seis después"); b.setAttribute("aria-label", "Área promedio en ventanas de 2 a 12 pasos: " + areas.map((v) => num(v, 1)).join("; "));
+    D.trazo(L.g, areas.map((v, i) => [E.X(i + 2), E.Y(v)]), col("tinta"), 2.5); areas.forEach((v, i) => D.punto(L.g, E.X(i + 2), E.Y(v), 4, col(Math.abs(v) <= (banda ? banda[i] : 0.005) ? "gris" : v > 0 ? "uno" : "dos"))); D.texto(L.g, "área, según el largo del tramo", E.X(2) + 4, 12);
+    a.setAttribute("aria-label", "Correlación corrida entre las dos series, de seis pasos antes a seis después"); b.setAttribute("aria-label", "Área promedio en tramos de 2 a 12 pasos: " + areas.map((v) => num(v, 1)).join("; "));
   }
 
   // 4. La lenta y la que llega tarde
@@ -83,18 +83,18 @@
     const d = dice(), a = D.lienzo(220), b = D.lienzo(220); caja.append(d, D.el("div", { class: "dos apila" }, [a, b]));
     function dibujar() {
       const j = +c.v, p = l.v === "limpia" ? 0 : f.v, r = (h) => (h < j ? 0 : p ** (h - j) * Math.sqrt(1 - p * p)), A = []; for (let k = 2; k <= 12; k++) A.push(N.areaEsperada(r, k)); cruce(a, b, r, A, null, 10);
-      d.textContent = `Área en ventanas de 8 pasos: ${num(A[6], 1)}. ` + (A[6] < 0.005 ? "Ninguna va antes." : j ? "La violeta va antes, y es verdad." : "Parece que la violeta va antes, pero el golpe les llegó a las dos a la vez.");
+      d.textContent = `Área en tramos de 8 pasos: ${num(A[6], 1)}. ` + (A[6] < 0.005 ? "Ninguna va antes." : j ? "La violeta va antes, y es verdad." : "Parece que la violeta va antes, pero el golpe les llegó a las dos a la vez.");
     }
     return dibujar;
   });
 
-  // 5. Consumo, PBI y desempleo
+  // 5. Consumo, producto y desempleo
   D.registrar("reales", (caja) => {
-    const m = mandos(caja), c = D.opciones(m, "Violeta y verde", [["pbi_desempleo", "PBI y desempleo (con el signo cambiado)"], ["consumo_pbi", "consumo y PBI"]], () => dibujar()), l = D.opciones(m, "Se comparan", [["tal_cual", "tal cual"], ["limpias", "sin la memoria de cada una"]], () => dibujar());
+    const m = mandos(caja), c = D.opciones(m, "Violeta y verde", [["pbi_desempleo", "producto y desempleo (con el signo cambiado)"], ["consumo_pbi", "consumo y producto"]], () => dibujar()), l = D.opciones(m, "Se comparan", [["tal_cual", "tal cual"], ["limpias", "sin la memoria de cada una"]], () => dibujar());
     const d = dice(), a = D.lienzo(220), b = D.lienzo(220); caja.append(leyenda([["lo que da el azar, 95 de cada 100 veces", "gris"]]), d, D.el("div", { class: "dos apila" }, [a, b]));
     function dibujar() {
-      const P = Datos.orden.pares[c.v][l.v], [x, y] = c.v === "consumo_pbi" ? ["el consumo", "el PBI"] : ["el PBI", "el desempleo"], A = P.area[6], B = P.banda[6]; cruce(a, b, (h) => P.rho[h + 6], P.area, P.banda, 5);
-      d.textContent = `En ventanas de 8 trimestres, el área es ${num(A)}; el azar llega hasta ${num(B)}. ` + (Math.abs(A) <= B ? "No se puede decir quién va antes." : `Va antes ${A > 0 ? x : y}.`);
+      const P = Datos.orden.pares[c.v][l.v], [x, y] = c.v === "consumo_pbi" ? ["el consumo", "el producto"] : ["el producto", "el desempleo"], A = P.area[6], B = P.banda[6]; cruce(a, b, (h) => P.rho[h + 6], P.area, P.banda, 5);
+      d.textContent = `En tramos de 8 trimestres, el área es ${num(A)}; el azar llega hasta ${num(B)}. ` + (Math.abs(A) <= B ? "No se puede decir quién va antes." : `Va antes ${A > 0 ? x : y}.`);
     }
     return dibujar;
   });

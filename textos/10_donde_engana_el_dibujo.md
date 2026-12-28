@@ -56,7 +56,7 @@ En la práctica conviene probar con tres o cuatro. Una sonda chica mira lo de si
 
 ## Lo que no se ve con ninguna
 
-Hay cosas que no se arreglan cambiando la sonda. Las manchas del Sol suben de golpe y bajan despacio: de 1700 a 2008 hubo 127 años de subida y 180 de bajada. Si pasás la película al revés, se nota enseguida.
+Hay cosas que no se arreglan cambiando la sonda. Las manchas del Sol, como vimos en el [capítulo 7](07_antes_y_despues.html), suben de golpe y bajan despacio: de 1700 a 2008 hubo 127 años de subida y 180 de bajada. Si pasás la película al revés, se nota enseguida.
 
 <div class="figura" data-figura="reves"></div>
 
@@ -66,13 +66,13 @@ Elegí «al revés». La apertura no cambia, en ningún largo y con ninguna sond
 
 ¿Entonces no ve el orden? Sí ve una parte. Elegí «con los pasos barajados»: son los mismos pasos en otro orden, y el dibujo cambia por completo. A los 11 años la apertura es 1,7 en las manchas y ronda los 10 cuando se barajan, porque el ciclo desaparece. **La flecha ve que hay un ciclo. No ve para qué lado corre.**
 
-Para eso hay que preguntar otra cosa, como hicimos en el [capítulo 7](07_antes_y_despues.html): comparar cuánto duran las subidas y las bajadas.
+Para eso hay que preguntar otra cosa, como hicimos en aquel capítulo: comparar cuánto duran las subidas y las bajadas.
 
 ## El que busca encuentra
 
 El último engaño no es del dibujo. Es nuestro. Vemos caras en las nubes y tendencias en las monedas.
 
-Hay una defensa que casi no necesita cuentas: **barajar**. Si lo que ves depende del orden, desordená los pasos y volvé a mirar. Hacelo muchas veces. Si las barajadas muestran lo mismo, no viste nada.
+Hay una defensa que casi no necesita cuentas: **barajar**. De ahí salió la franja gris del [capítulo 2](02_ruido_blanco_y_paseo_al_azar.html). Si lo que ves depende del orden, desordená los pasos y volvé a mirar. Hacelo muchas veces. Si las barajadas muestran lo mismo, no viste nada.
 
 <div class="figura" data-figura="barajar"></div>
 
@@ -80,7 +80,7 @@ Hay una defensa que casi no necesita cuentas: **barajar**. Si lo que ves depende
 
 Con el Nilo, el producto de Estados Unidos y las manchas, hicimos 500 barajadas de cada una y ninguna llegó a tanto como la serie. Ahí el orden importa.
 
-Ahora probá con los decimales de π, que no tienen ningún orden que encontrar. Mirando de a uno los largos de 2 a 20, el más llamativo es 5: sólo 9 de cada 100 barajadas se apartan tanto. Parece un hallazgo flojito. Pero elegimos el 5 *después* de mirar los diecinueve. Si en cada barajada también buscamos el largo más llamativo, llegan a tanto 27 de cada 100. No hay nada.
+Ahora probá con los decimales de π, que no tienen ningún orden que encontrar. Mirando de a uno los tramos de 2 a 20 pasos, el largo más llamativo es 5: sólo 9 de cada 100 barajadas se apartan tanto. Parece un hallazgo flojito. Pero elegimos el 5 *después* de mirar los diecinueve. Si en cada barajada también buscamos el largo más llamativo, llegan a tanto 27 de cada 100. No hay nada.
 
 La trampa crece rápido. Con un largo elegido de antemano, el azar te engaña 5 veces de cada 100. Eligiendo el mejor de diecinueve, 15. Si en cambio revisás veinte series que no tienen nada que ver entre sí, la chance de «descubrir» algo en alguna es del 64 %.
 
@@ -138,7 +138,7 @@ No la dibujamos para medir mejor. La dibujamos porque es una sola. La tendencia,
 </details>
 
 <div class="nota">
-<p><strong>Nota técnica.</strong> El peso de un golpe <em>x</em> es 2(1 − cos <em>sx</em>)/<em>s</em>². Es lo que aporta a 2(1 − Re <em>z</em>)/<em>s</em>², que con sondas chicas coincide con la apertura. En estadística robusta, una función así se llama <em>redescendiente</em>: crece, llega a un tope y vuelve a bajar.</p>
+<p><strong>Nota técnica.</strong> El peso de un golpe <em>x</em> es 2(1 − cos <em>sx</em>)/<em>s</em>². Es lo que aporta a 2(1 − Re <em>z</em>)/<em>s</em>², que con sondas chicas coincide con la apertura. En estadística robusta, una función así se llama <em>redescendiente</em>: crece, llega a un tope y vuelve a bajar. Es pariente de la de Andrews, la del capítulo 9.</p>
 <p>La flecha con todas las sondas determina las probabilidades de un paso, y no las de la serie entera: para eso hacen falta sondas en varios pasos a la vez. Con ellas sí se puede ver el sentido del tiempo. Una serie lineal con golpes normales se ve igual en los dos sentidos (Weiss, 1975), así que en las manchas falla alguna de las dos cosas.</p>
 <p>Barajar borra toda clase de orden, también las rachas de volatilidad. Si una serie se aparta de sus barajadas, puede ser por memoria o por rachas, y no se sabe cuál. Theiler y otros (1992) proponen copias que conservan las correlaciones; así está hecha la del capítulo 7.</p>
 <p>En la figura de las barajadas la escala es de desvíos: cuánto se aparta la serie del promedio de sus barajadas, para cada largo. Los pasos se centran antes y la sonda es 0,3. El 15 de cada 100 sale de 4000 series de 300 golpes normales sueltos. Es bastante menos que el 62 que darían diecinueve intentos independientes, porque los largos vecinos se parecen.</p>

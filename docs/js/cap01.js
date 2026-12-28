@@ -60,12 +60,12 @@
 
   // 5. El abanico del CO2 se cierra cada doce meses
   D.registrar("anio", (caja) => {
-    const S = 0.3, MAX = 36, m = mandos(caja), n = D.deslizador(m, "Largo de cada pedazo, en meses", 1, MAX, 1, 6, 0, () => { parar(); dibujar(); }), parar = D.animador(botones(caja), n, MAX, () => dibujar(), 350), d = dice(), a = D.lienzo(260), b = D.lienzo(260); caja.append(d, D.el("div", { class: "dos apila" }, [a, b]));
+    const S = 0.3, MAX = 36, m = mandos(caja), n = D.deslizador(m, "Largo de cada tramo, en meses", 1, MAX, 1, 6, 0, () => { parar(); dibujar(); }), parar = D.animador(botones(caja), n, MAX, () => dibujar(), 350), d = dice(), a = D.lienzo(260), b = D.lienzo(260); caja.append(d, D.el("div", { class: "dos apila" }, [a, b]));
     const Z = []; for (let k = 1; k <= MAX; k++) Z.push(N.flecha(N.ventanas(X, k, 1), S));
     function dibujar() {
       const k = n.v, z = Z[k - 1], v = N.ventanas(X, k, 1), sube = (100 * v.filter((q) => q > 0).length) / v.length; D.abanico(D.abrir(a), v.map((q) => S * q), z, col("queda"));
       const L = D.abrir(b), E = D.ejes(L, { x0: 0, x1: MAX, y0: 0, y1: 1.08, marcasX: [0, 12, 24, 36], marcasY: [0, 0.5, 1], decY: 1 }); for (const q of [12, 24]) D.trazo(L.g, [[E.X(q), E.Y(0)], [E.X(q), E.Y(1.05)]], col("eje"), 1, 1, [4, 4]); D.trazo(L.g, Z.map((q, i) => [E.X(i + 1), E.Y(q.largo)]), col("queda"), 2.5); D.punto(L.g, E.X(k), E.Y(z.largo), 6, col("queda")); D.texto(L.g, "largo de la flecha promedio, según los meses", E.X(0) + 4, 12);
-      d.textContent = `Pedazos de ${k === 1 ? "1 mes" : `${k} meses`}: el ${num(sube, 0)} % sube. La flecha promedio mide ${num(z.largo)} y su giro equivale a ${num(z.angulo / S, 1)} unidades.`; a.setAttribute("aria-label", "Una flecha por cada pedazo y la flecha promedio. " + d.textContent); b.setAttribute("aria-label", "Largo de la flecha promedio: baja y vuelve a subir cada doce meses");
+      d.textContent = `Pedazos de ${k === 1 ? "1 mes" : `${k} meses`}: el ${num(sube, 0)} % sube. La flecha promedio mide ${num(z.largo)} y su giro equivale a ${num(z.angulo / S, 1)} unidades.`; a.setAttribute("aria-label", "Una flecha por cada tramo y la flecha promedio. " + d.textContent); b.setAttribute("aria-label", "Largo de la flecha promedio: baja y vuelve a subir cada doce meses");
     }
     return dibujar;
   });

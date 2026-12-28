@@ -32,7 +32,8 @@ historia.</p>
 <p class="pie">120 personas tiran su moneda. A la izquierda, las tiradas; a la derecha, los saldos. La línea de trazos es la raíz cuadrada de la cantidad de tiradas.</p>
 
 <p>El ruido no va a ningún lado. El paseo sí, pero despacio, porque muchas tiradas se cancelan entre ellas. A las 25 está típicamente a 5 del comienzo; a las 100, a 10. <strong>Para alejarse el doble necesita cuatro veces más pasos.</strong> Es la regla de la raíz cuadrada.</p>
-<p>Dicho de otra manera: el cuadrado de esa distancia crece parejo, uno por paso. Es lo que en el <a href="03_memoria_y_raiz_unitaria.html">capítulo 3</a> vamos a llamar la apertura del abanico.</p>
+<p>Esa distancia típica tiene nombre: es el <strong>desvío</strong>. Se mira cuán lejos está cada valor del promedio, se eleva al cuadrado, se promedia y se saca la raíz. Si no sacás la raíz, te queda la <strong>varianza</strong>. Acá la varianza crece pareja, uno por paso, y en el <a href="03_memoria_y_raiz_unitaria.html">capítulo 3</a> la vamos a ver dibujada: es la <strong>apertura</strong> del abanico.</p>
+<p>Al desvío de los pasos de una serie lo vamos a llamar <strong>paso típico</strong>. Sirve de unidad, para poder comparar series que se miden en cosas distintas.</p>
 <h2>La flecha se achica siempre en la misma proporción</h2>
 <p>Ahora el dibujo del libro. Cada cara gira la flecha para un lado; cada ceca, para el otro.</p>
 <p>Imaginate muchísimos jugadores. Antes de empezar, todas las flechas apuntan a la derecha. Sale la primera tirada: la mitad gira para arriba y la otra mitad, para abajo. El promedio sigue apuntando a la derecha, pero quedó más corto.</p>
@@ -45,7 +46,7 @@ historia.</p>
 
 <p>Fijate qué hizo falta para que saliera así: que cada flecha se parta en dos mitades iguales <strong>sin importar cómo llegó hasta ahí</strong>. Eso es no tener memoria.</p>
 <div class="definicion">
-<p><strong>Con la cuenta.</strong> Una serie es ruido blanco si su promedio y su dispersión no cambian y ningún valor está correlacionado con otro. Un paseo al azar es la suma acumulada de un ruido blanco.</p>
+<p><strong>Con la cuenta.</strong> Una serie es ruido blanco si su promedio y su dispersión no cambian y ningún valor tiene **correlación** con otro: cuando uno es alto, el otro no tiende a ser ni más alto ni más bajo. Un paseo al azar es la suma acumulada de un ruido blanco.</p>
 <p><strong>Con el dibujo.</strong> Una serie es un paseo al azar si cada paso achica la flecha promedio en la misma proporción.</p>
 </div>
 
@@ -61,18 +62,18 @@ historia.</p>
 <li><strong>Que rebotan.</strong> Tres de cada cuatro veces el paso se da vuelta. Los pasos se cancelan y el abanico se abre menos: a los 20 mide 0,73.</li>
 <li><strong>En rachas.</strong> Hay épocas tranquilas, de pasos chicos, y épocas agitadas, de pasos grandes. El signo es siempre una moneda.</li>
 </ul>
-<p>Esta última es la interesante. La <strong>correlación</strong> mide cuánto se parece cada paso al anterior: 1 si lo repite, 0 si no tiene nada que ver, −1 si lo invierte. En las rachas da cero, así que con la primera definición son ruido blanco. Pero la flecha se aparta de la línea: a los 20 pasos mide 0,48. No
+<p>Esta última es la interesante. La correlación se mide con un número, que dice cuánto se parece cada paso al anterior: 1 si lo repite, 0 si no tiene nada que ver, −1 si lo invierte. En las rachas da cero, así que con la primera definición son ruido blanco. Pero la flecha se aparta de la línea: a los 20 pasos mide 0,48. No
 podés adivinar para dónde va el próximo paso, y sí podés adivinar si va a ser grande. Todavía hay memoria, y está en el tamaño. De eso trata el <a href="06_volatilidad.html">capítulo 6</a>.</p>
 <h2>Con datos reales</h2>
-<p>Con una serie sola hacemos lo del capítulo 1: la cortamos en pedazos y cada pedazo da una flecha. Para saber cuánto puede apartarse de la línea por pura casualidad, mezclamos los pasos mil veces y repetimos la cuenta. La franja gris muestra dónde caen 95 de cada 100 mezclas.</p>
+<p>Con una serie sola hacemos lo del capítulo 1: la cortamos en tramos y cada tramo da una flecha. Para saber cuánto puede apartarse de la línea por pura casualidad, mezclamos los pasos mil veces y repetimos la cuenta. La franja gris muestra dónde caen 95 de cada 100 mezclas.</p>
 <div class="figura" data-figura="reales"></div>
 
-<p class="pie">Arriba, la serie. Abajo, las flechas de todos los pedazos y cuánto mide el promedio según el largo del pedazo. Sonda: 0,3 por paso típico.</p>
+<p class="pie">Arriba, la serie. Abajo, las flechas de todos los tramos y cuánto mide el promedio según el largo del tramo. Sonda: 0,3 por paso típico.</p>
 
 <ul>
 <li><strong>Los decimales de π.</strong> Son los primeros mil, y a cada uno le restamos 4,5 para que suban tanto como bajan. No tienen nada de azar: están fijos desde siempre y cualquiera puede calcularlos. Sin embargo, la flecha no sale de la franja.</li>
 <li><strong>El euro.</strong> Cuántos dólares valía cada semana desde 1999. Sigue la línea casi exacto: a las 10 semanas mide 0,63, y sin memoria mediría 0,64. En 1983, Meese y Rogoff mostraron que los modelos económicos de la época no pronosticaban el tipo de cambio mejor que la regla de arriba: «mañana, lo mismo que hoy».</li>
-<li><strong>El producto de Estados Unidos.</strong> Tiene envión: los buenos trimestres vienen seguidos. A los 8 trimestres mide 0,50, y sin memoria mediría 0,70. El abanico además gira, porque la economía crece: es la tendencia, y no cambia el largo.</li>
+<li><strong>El producto de Estados Unidos.</strong> Es lo que los diarios llaman PBI: todo lo que el país produce, trimestre por trimestre. Tiene envión: los buenos trimestres vienen seguidos. A los 8 trimestres mide 0,50, y sin memoria mediría 0,70. El abanico además gira, porque la economía crece: es la tendencia, y no cambia el largo.</li>
 <li><strong>El dióxido de carbono.</strong> Baja, y a los 12 meses vuelve a 0,99. Son las estaciones del capítulo 1. Lejísimos de un paseo al azar.</li>
 </ul>
 <h3>La prueba de siempre</h3>
@@ -123,15 +124,14 @@ podés adivinar para dónde va el próximo paso, y sí podés adivinar si va a s
 <p>Te pesás todos los meses. ¿Sabrías más si te pesaras todos los días? Depende de qué quieras saber.</p>
 <div class="figura" data-figura="seguido"></div>
 
-<p class="pie">Cada punto es una de 60 series simuladas. La verdad es la misma para todas y está marcada con una raya: apertura 1 por año y tendencia 0,5 por año. El punto es lo que calcularía alguien que sólo tiene esa serie. Los errores que da el texto salen de 2000 series; con estas 60 cambian un poco.</p>
+<p class="pie">Cada punto es una de 60 series simuladas. La verdad es la misma para todas y está marcada con una raya: apertura 1 por año (la varianza de lo que se mueve en un año) y tendencia 0,5 por año. El punto es lo que calcularía alguien que sólo tiene esa serie. Los errores que da el texto salen de 2000 series; con estas 60 cambian un poco.</p>
 
 <p>Dejá la duración en un año y medí cada vez más seguido. Los puntos de la izquierda se juntan alrededor de la raya: midiendo cada cuatro semanas, el error típico de la apertura es 0,42; midiendo todos los días, 0,08. Los de la derecha <strong>no se mueven ni un milímetro</strong>. El error de la tendencia es 0,99 en los dos casos.</p>
 <p>Tiene su lógica. La tendencia es cuánto subió la serie de punta a punta, dividido por el tiempo, y lo que pasó en el medio no entra en la cuenta. Para conocerla mejor no hay que mirar más seguido, hay que mirar <strong>más años</strong>: con 16, el error baja a 0,25.</p>
 <p>O sea: medir todos los días te dice mejor cuánto varía tu peso, pero no si estás adelgazando.</p>
-<p>Con la raíz unitaria del <a href="03_memoria_y_raiz_unitaria.html">capítulo 3</a> pasa lo mismo. Con 100 años de datos y una memoria de 0,95 por año, la prueba la descarta una de cada siete veces, sean datos anuales o mensuales. Con 500 años, 97 de cada 100.</p>
 <h3>Hasta el infinito</h3>
 <p>¿Y si los pasos se hacen infinitamente chicos? El paseo se queda sin escalones y se convierte en el <strong>movimiento browniano</strong>: el temblor de un grano de polvo en el agua, que Einstein explicó en 1905.</p>
-<p>En el camino, <strong>la forma del paso se borra</strong>. Con la sonda en 1, una sola tirada grande deja la flecha en 0,540. Si la cambiás por 4 tiradas más chicas, queda en 0,593; con 16, en 0,603; con 364, en 0,606. La campana de siempre da 0,607. Da igual con qué moneda empezaste: lo único que queda es
+<p>En el camino, <strong>la forma del paso se borra</strong>. Con la sonda en 1, una sola tirada grande deja la flecha en 0,540. Si la cambiás por 4 tiradas más chicas, queda en 0,593; con 16, en 0,603; con 364, en 0,606. La <strong>campana</strong>, esa curva con muchos valores cerca del medio y muy pocos lejos, da 0,607. Da igual con qué moneda empezaste: lo único que queda es
 cuánto varía. Por eso la campana aparece en todos lados.</p>
 <p>Hay una excepción, que son los saltos. Si cada tanto hay un golpe enorme, cortar el tiempo más fino no lo achica.</p>
 <h2>Dónde engaña el dibujo</h2>
@@ -210,8 +210,7 @@ cuánto varía. Por eso la campana aparece en todos lados.</p>
 <div class="nota">
 <p><strong>Nota técnica.</strong> Si los pasos son independientes y tienen todos la misma distribución, la función característica de la suma es el producto de las de cada paso: z<sub>N</sub> = z<sub>1</sub><sup>N</sup>. Con una moneda, z<sub>1</sub> = cos <em>s</em>. Al revés no alcanza: que se cumpla con una sonda no prueba que los pasos sean independientes.
 La definición de la cuenta es la del ruido blanco <em>débil</em>; la del dibujo se acerca a la del <em>estricto</em>. En las rachas, los pasos miden 0,3 o 1,38 y la época cambia una de cada veinte veces.</p>
-<p>La apertura de la última figura se calcula con las flechas de los pasos y una sonda que crece como la raíz de la cantidad de mediciones. Todorov y Tauchen (2012) usan esa misma flecha para medir la volatilidad con datos muy frecuentes; Jacod y Todorov (2014), para que los saltos no la ensucien. Que la tendencia no mejora está en Merton (1980),
-y que tampoco mejora la prueba de raíz unitaria, en Shiller y Perron (1985).</p>
+<p>La apertura de la última figura se calcula con las flechas de los pasos y una sonda que crece como la raíz de la cantidad de mediciones. Todorov y Tauchen (2012) usan esa misma flecha para medir la volatilidad con datos muy frecuentes; Jacod y Todorov (2014), para que los saltos no la ensucien. Que la tendencia no mejora está en Merton (1980).</p>
 <p>De los decimales de π se calcularon billones y parecen ruido blanco, pero nadie demostró que lo sean siempre.</p>
 </div>
 
@@ -222,7 +221,6 @@ y que tampoco mejora la prueba de raíz unitaria, en Shiller y Perron (1985).</p
 <li>G. M. Ljung y G. E. P. Box (1978), «On a measure of lack of fit in time series models», <em>Biometrika</em> 65.</li>
 <li>R. C. Merton (1980), «On estimating the expected return on the market», <em>Journal of Financial Economics</em> 8.</li>
 <li>R. A. Meese y K. Rogoff (1983), «Empirical exchange rate models of the seventies», <em>Journal of International Economics</em> 14.</li>
-<li>R. J. Shiller y P. Perron (1985), «Testing the random walk hypothesis: power versus frequency of observation», <em>Economics Letters</em> 18.</li>
 <li>V. Todorov y G. Tauchen (2012), «The Realized Laplace Transform of Volatility», <em>Econometrica</em> 80.</li>
 <li>J. Jacod y V. Todorov (2014), «Efficient estimation of integrated volatility in presence of infinite variation jumps», <em>The Annals of Statistics</em> 42.</li>
 </ul>

@@ -26,6 +26,10 @@ Todo número del texto sale de un script de `verificaciones/`.
 | flecha promedio | z; su largo es la dispersión y su ángulo, la tendencia |
 | apertura | −2·ln(largo)/s²; con golpes normales es la varianza |
 | abanico | todas las flechas juntas |
+| tramo | un pedazo de la serie, de N pasos; cada uno da una flecha. Siempre se dice así |
+| ventana | sólo la que se corre: los últimos veinte pasos del capítulo 6 |
+| desvío, varianza, paso típico | se definen en el capítulo 2; paso típico es el desvío de los pasos |
+| el producto | el PBI; se aclara en el capítulo 2 |
 | la de uno y la de todos | la flecha promedio de una sola historia, y la de muchas juntas, que es el promedio de aquéllas |
 | barajar | desordenar los pasos y volver a mirar, para saber si lo que se ve depende del orden |
 | reloj | lo que mide cuánto dura un tramo: días, meses, páginas, volatilidad acumulada |

@@ -50,14 +50,14 @@
 </tr>
 </tbody>
 </table></div>
-<p>La última fila es la más traicionera. De a un paso, las dos mitades son idénticas: los mismos tamaños y la misma tendencia. Pero en la segunda los pasos se empujan unos a otros, y eso se nota recién en tramos largos. A los 10 pasos la apertura es 10 en una mitad y 32,5 en la otra. Por eso hay que mirar <strong>todos los largos</strong>.</p>
+<p>La última fila es la más traicionera. De a un paso, las dos mitades son idénticas: los mismos tamaños y la misma tendencia. Pero en la segunda los pasos se empujan unos a otros, y eso se nota recién en tramos largos. A los 10 pasos la apertura es 10 en una mitad y 32,5 en la otra. Por eso hay que mirar <strong>tramos de todos los largos</strong>.</p>
 <div class="definicion">
 <p><strong>Con la cuenta.</strong> Una serie tiene pasos estacionarios si las probabilidades de varios pasos seguidos no dependen de la fecha en que empiezan, sean cuantos sean.</p>
 <p><strong>Con el dibujo.</strong> El abanico de los tramos de N pasos es el mismo empiece donde empiece, para todo N.</p>
 </div>
 
 <p>En la práctica se suele pedir menos: que no cambien el promedio, la varianza y las correlaciones. Eso se llama estacionariedad <strong>débil</strong>, y la de arriba, <strong>estricta</strong>.</p>
-<p>Hay además dos escalones. Si lo que no cambia es la regla de los pasos, los estacionarios son los pasos. Si tampoco cambia la de los valores, la serie entera es estacionaria, y entonces su abanico se frena, como en el <a href="03_memoria_y_raiz_unitaria.html">capítulo 3</a>. Un paseo al azar cumple lo primero y no lo segundo.</p>
+<p>Hay además dos escalones. Si lo que no cambia es la regla de los pasos, los estacionarios son los pasos. Si tampoco cambia la de los valores, la serie entera es estacionaria, y entonces su abanico se frena. Es la que en el <a href="03_memoria_y_raiz_unitaria.html">capítulo 3</a> llamamos estable. Un paseo al azar cumple lo primero y no lo segundo.</p>
 <h2>Un reloj que ya conocés</h2>
 <p>Volvamos al dióxido de carbono del capítulo 1. Ésta es la pregunta: ¿da lo mismo en qué mes arranque el tramo?</p>
 <div class="figura" data-figura="co2"></div>
@@ -68,8 +68,9 @@
 <p>Elegí «un año». Arranque donde arranque, gana entre 1,26 y 1,31. <strong>Lo que era desparejo por meses es parejo por años.</strong> A las series así se las llama <em>cicloestacionarias</em>: la regla cambia, pero vuelve.</p>
 <p>Ojo, que el reloj de un año arregla las estaciones y no la tendencia. Hasta 1969 el aire ganaba 0,87 por año; en los setenta, 1,29; en los ochenta, 1,55; desde 1990, 1,52. Ahí la regla cambió de verdad.</p>
 <h2>Un reloj que no está en la pared</h2>
-<p>En el <a href="06_volatilidad.html">capítulo 6</a> vamos a ver que el euro tiene épocas calmas y épocas agitadas. En una semana de crisis pasan más cosas que en un mes tranquilo. ¿Y si la contamos como si durara más?</p>
-<p>La idea es vieja: la propusieron Mandelbrot y Taylor en 1967 y Clark en 1973. Cada día avanza el reloj según lo movido que se esperaba que fuera. La unidad es un día típico. El día más agitado, en diciembre de 2008, vale por 6,4; el más calmo, por 0,22.</p>
+<p>El euro tiene épocas calmas y épocas agitadas, como las rachas del <a href="02_ruido_blanco_y_paseo_al_azar.html">capítulo 2</a>. En una semana de crisis pasan más cosas que en un mes tranquilo. ¿Y si la contamos como si durara más?</p>
+<p>La idea es vieja: la propusieron Mandelbrot y Taylor en 1967 y Clark en 1973. Cada día avanza el reloj según lo movido que se esperaba que fuera. A lo movida que está una serie en cada momento se la llama <strong>volatilidad</strong>, y hay una regla para anticiparla, que vamos a ver en el <a href="06_volatilidad.html">capítulo 6</a>. Por ahora alcanza con esto: después de días movidos, espera otro día movido.</p>
+<p>La unidad es un día típico. El día más agitado, en diciembre de 2008, vale por 6,4; el más calmo, por 0,22.</p>
 <div class="figura" data-figura="euro"></div>
 
 <p class="pie">El euro desde 1999, en siete épocas de 995 días hábiles. Arriba, el camino, con la época elegida en gris. Abajo, el abanico de esa época y la apertura de las siete. La línea de trazos es la apertura típica.</p>
@@ -88,13 +89,13 @@
 <p>Con el euro se puede probar lo tercero. Aprendimos la regla sólo con la primera mitad, hasta noviembre de 2012, y la usamos en toda la serie. Es la tercera opción de la figura. La diferencia entre épocas queda en 1,38: está en el borde de lo que da el azar, pero lejos de las 2,6 veces del calendario. El reloj funciona con años que nunca había visto.</p>
 <h2>Qué arregla un reloj y qué no</h2>
 <p>Si el reloj corre el doble de rápido, en el mismo rato entran el doble de pasos. Entonces se duplican <strong>las dos cosas</strong>: el giro y la apertura. Si cambió una sola, no hay reloj que lo arregle.</p>
-<p>El producto de Estados Unidos es un buen ejemplo. Desde 1984 su varianza es 4,5 veces menor. ¿La economía empezó a ir más lento? Si fuera eso, también habría crecido 4,5 veces menos. Pero pasó de crecer 0,86 % por trimestre a 0,78 %, casi lo mismo. <strong>No fue un reloj más lento. Fueron pasos más parejos.</strong></p>
+<p>El producto de Estados Unidos es un buen ejemplo. Desde 1984 su varianza es 4,5 veces menor. ¿La economía empezó a ir más lento? Si fuera eso, también habría crecido 4,5 veces menos. Pero pasó de crecer 0,86 % por trimestre a 0,78 %, casi lo mismo. <strong>No fue un reloj más lento. Fueron sacudidas más chicas.</strong></p>
 <p>¿Y el euro? Casi no tiene tendencia, así que su giro no ayuda. Con estos datos no se puede saber si en 2008 hubo más pasos o pasos más grandes: el abanico es el mismo.</p>
 <h2>Parecer distinta sin haber cambiado</h2>
 <p>Falta la sorpresa. Dijimos que, por días, el euro tiene épocas muy distintas. ¿Eso prueba que su regla cambió?</p>
 <div class="figura" data-figura="fija"></div>
 
-<p class="pie">Series simuladas, tan largas como la del euro. La primera opción usa la regla de la volatilidad del capítulo 6, siempre la misma, del primer día al último.</p>
+<p class="pie">Series simuladas, tan largas como la del euro. La primera opción usa una regla de volatilidad como la del euro, siempre la misma, del primer día al último.</p>
 
 <p>Apretá «Otra historia» varias veces. La regla no cambia nunca, y las épocas dan distintas igual. En mil simulaciones, la mitad de las veces hubo más de 2,5 veces entre la más cerrada y la más abierta. El 46 % de las veces la diferencia fue como la del euro, o mayor.</p>
 <p>Así que el euro <strong>puede ser estacionario incluso por días</strong>. Es como el tiempo y el clima. Que ayer lloviera y hoy no, no quiere decir que haya cambiado el clima. Estacionario no es que todo dé siempre igual: es que la regla con que cambia es siempre la misma.</p>

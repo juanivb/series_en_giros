@@ -116,7 +116,7 @@ por qué funciona.
 
 Otra vez el producto de Estados Unidos, ahora con el consumo de las familias al lado. Son trimestres, de 1959 a 2009.
 
-La idea es de Cochrane (1994). La gente gasta según lo que espera ganar a la larga. Entonces, si un trimestre el producto sube y el consumo **no se mueve**, es que la gente cree que la suba va a pasar.
+La idea es de Cochrane (1994), el del [capítulo 7](07_antes_y_despues.html). La gente gasta según lo que espera ganar a la larga. Entonces, si un trimestre el producto sube y el consumo **no se mueve**, es que la gente cree que la suba va a pasar.
 Así se separan dos golpes: uno que mueve al consumo, y otro que mueve sólo al producto.
 
 <div class="figura" data-figura="eeuu"></div>
@@ -163,7 +163,7 @@ Son tres maneras de ver un solo hecho: el lugar donde terminan los golpes. Y ese
 | en todo el **plano** | dos raíces unitarias sueltas | no se frena en ninguna |
 
 <div class="definicion">
-<p><strong>Con la cuenta.</strong> Dos series con raíz unitaria están cointegradas si alguna combinación de las dos es estable.</p>
+<p><strong>Con la cuenta.</strong> Dos series con raíz unitaria están cointegradas si alguna mezcla de las dos es estable.</p>
 <p><strong>Con el dibujo.</strong> Están cointegradas si, venga de donde venga el golpe, su efecto termina siempre sobre una misma recta.</p>
 </div>
 
@@ -177,7 +177,7 @@ Mirá de nuevo los datos reales con esta idea. El golpe del consumo termina casi
 que tendrían dos series atadas. Pero los márgenes a ese plazo son anchos, y la prueba clásica no descarta que la distancia entre las dos tenga raíz unitaria: en esos años el consumo fue ganando peso en el producto. Lo
 dejamos en «se parece».
 
-## Lo que ninguna resuelve
+## Dónde engaña el dibujo, y también las demás
 
 **Qué golpe es cuál.** Es lo más difícil, y no lo arregla ningún dibujo. Supongamos que los golpes del pan y de la nafta suelen llegar el mismo día (una correlación de 0,5). ¿Quién empujó a quién? Si lo común se le atribuye a la nafta,
 ella explica el 63 % del pan a doce días. Si se le atribuye al pan, el 26 %. Los datos son los mismos. La diferencia la pone quien analiza, y hay que decirla. Nosotros lo hicimos recién, al suponer que el consumo delata lo

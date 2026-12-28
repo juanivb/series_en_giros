@@ -21,10 +21,10 @@
 <p>El golpe es como los de los capítulos anteriores: parejo y sin memoria. La volatilidad es un número positivo que cambia de a poco. Decide si los golpes de esta semana se sienten mucho o poco, y no sabe nada del signo.</p>
 <p>Por eso, en el <a href="02_ruido_blanco_y_paseo_al_azar.html">capítulo 2</a>, las rachas tenían correlación cero y aun así la flecha se apartaba de la línea. La correlación de los pasos mira para dónde, y ahí no hay nada. La memoria está en el cuánto.</p>
 <h2>El abanico de los últimos días</h2>
-<p>¿Cómo se mide algo que cambia todo el tiempo? Mirando un rato corto. Tomamos los últimos veinte pasos y hacemos con ellos un abanico: una flecha por paso.</p>
+<p>¿Cómo se mide algo que cambia todo el tiempo? Mirando un rato corto. Tomamos los últimos veinte pasos y hacemos con ellos un abanico: una flecha por paso. Al día siguiente entra un paso nuevo y sale el más viejo. Eso es una <strong>ventana</strong> que se corre.</p>
 <div class="figura" data-figura="epoca"></div>
 
-<p class="pie">Una serie simulada. Entre los días 51 y 70 los golpes se sienten el triple. Abajo, el abanico de los últimos veinte pasos y la volatilidad que sale de él. La sonda es 0,5: un paso normal gira 29 grados.</p>
+<p class="pie">Una serie simulada. Entre los días 51 y 70 los golpes se sienten el triple. Abajo, el abanico de los últimos veinte pasos y la volatilidad que sale de él. La sonda es 0,5: un paso típico gira 29 grados.</p>
 
 <p>Apretá «Avanzar». En la calma las flechas se quedan cerca de la derecha: el abanico está cerrado. Cuando empieza la época movida <strong>se abre, pero no gira</strong>, porque los pasos van tanto para arriba como para abajo. Después se vuelve a cerrar. (Con sólo veinte flechas, el promedio se tuerce un poco para un lado o para el otro. Es azar, y con más flechas se endereza.)</p>
 <p>Del largo de la flecha promedio sale la apertura, como en el <a href="03_memoria_y_raiz_unitaria.html">capítulo 3</a>, y la raíz cuadrada de la apertura es la volatilidad.</p>
@@ -35,7 +35,7 @@
 
 <p>El nombre técnico es largo: <strong>heterocedasticidad condicional</strong>. «Heterocedasticidad» quiere decir que la dispersión no es siempre la misma; «condicional», que depende de lo que acaba de pasar.</p>
 <h2>¿Un día loco o una época loca?</h2>
-<p>Para medir la dispersión, la cuenta de siempre es el <strong>desvío</strong>: se elevan los pasos al cuadrado, se promedian y se saca la raíz. Mirá qué pasa cuando hay un solo golpe, pero enorme.</p>
+<p>Para medir la dispersión, la cuenta de siempre es el <strong>desvío</strong> del capítulo 2, que eleva los pasos al cuadrado antes de promediarlos. Mirá qué pasa cuando hay un solo golpe, pero enorme.</p>
 <div class="figura" data-figura="loco"></div>
 
 <p class="pie">La misma serie en calma, con un solo golpe gigante el día 61. Está calculado para que el desvío del día 70 sea exactamente el de la época movida: 3. Podés pasar de una a la otra.</p>
@@ -131,10 +131,10 @@ va y la flecha no, fue un día.</strong></p>
 
 <p class="pie">Los pasos del euro. En color, la volatilidad según la regla, ajustada a estos mismos datos.</p>
 
-<p>Funciona casi del todo. De las 60 correlaciones pasan el límite 7, cuando por casualidad serían unas 3, y la prueba ya no ve rachas. Es como cambiar de reloj. En una semana agitada pasan más cosas, así que se la cuenta como si durara más. De los relojes trata el <a href="04_estacionariedad_y_relojes.html">capítulo 4</a>.</p>
+<p>Funciona casi del todo. De las 60 correlaciones pasan el límite 7, cuando por casualidad serían unas 3, y la prueba ya no ve rachas. Es el reloj del <a href="04_estacionariedad_y_relojes.html">capítulo 4</a>, visto del otro lado: allá se estiraban los días movidos; acá se achican sus pasos.</p>
 <p>Lo que no desaparece son los días locos. Antes de dividir hay 75 que se mueven más de tres pasos típicos; después quedan 57, y con la campana serían 19. <strong>Las rachas y los golpes enormes son dos cosas distintas</strong>, y la regla explica sólo la primera.</p>
 <h3>Un cambio que no es una racha</h3>
-<p>Volvé a la figura de las dos series y elegí el producto de Estados Unidos. Hay una mitad movida y una tranquila: hasta 1983 el desvío es de 1,09 % por trimestre; desde 1984 hasta 2007, de 0,51 %, menos de la mitad. Lo mostraron McConnell y Pérez-Quirós en 2000, y se lo llama la Gran Moderación.</p>
+<p>Volvé a la figura de las dos series y elegí el producto de Estados Unidos. Es el cambio que en el capítulo 4 ningún reloj podía arreglar. Hay una mitad movida y una tranquila: hasta 1983 el desvío es de 1,09 % por trimestre; desde 1984 hasta 2007, de 0,51 %, menos de la mitad. Lo mostraron McConnell y Pérez-Quirós en 2000, y se lo llama la Gran Moderación.</p>
 <p>¿Son rachas? La prueba sobre todo el período dice que el tamaño tiene memoria: da 0,001. Pero si la hacés por separado en cada época, da 0,52 y 0,70: no queda nada. No es una volatilidad que sube y baja. Es <strong>un solo cambio</strong>, y la prueba no los distingue.</p>
 <p>Lamoureux y Lastrapes (1990) advirtieron que esto pasa seguido: un cambio de una vez se hace pasar por una memoria larguísima. Tenelo en cuenta con el euro. La regla le da una memoria de 0,997, o sea que tardaría 210 días hábiles en olvidar la mitad. Una parte de eso pueden ser cambios de época.</p>
 <h2>Dónde engaña el dibujo</h2>

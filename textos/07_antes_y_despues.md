@@ -2,7 +2,7 @@
 
 A la comida le podés poner la sal y después la pimienta, o al revés: queda igual. Con las medias y los zapatos no pasa lo mismo. Hay cosas en las que el orden no importa y cosas en las que sí.
 
-Hasta acá usamos una flecha que gira sobre un círculo, y en un círculo el orden no importa. Girar 30 grados y después 50 es lo mismo que girar 50 y después 30. Por eso el dibujo no podía decir nada sobre qué pasó antes.
+Hasta acá usamos una flecha que gira sobre un círculo, y en un círculo el orden no importa. Girar 30 grados y después 50 es lo mismo que girar 50 y después 30. Por eso una flecha sola dice cuánto se movió la serie, y no qué paso vino antes.
 
 Para verlo hay que salir del círculo.
 
@@ -16,8 +16,8 @@ Agarrá un libro. Giralo un cuarto de vuelta hacia adelante y después un cuarto
 
 No quedan igual: terminan a 120 grados uno del otro.
 
-Ahora hacé giros más chicos. Con dos giros de 20 grados, la diferencia es de 6,9. Con dos de 10, de 1,7. A la mitad de giro, la cuarta parte de diferencia. **El orden deja una huella, pero chica**: es el
-producto de los dos giros. Para que se note, hay que juntar muchos.
+Ahora hacé giros más chicos. Con dos giros de 20 grados, la diferencia es de 6,9. Con dos de 10, de 1,7. A la mitad de giro, la cuarta parte de diferencia. **El orden deja una huella, pero chica**: su tamaño
+sale de multiplicar los dos giros. Para que se note, hay que juntar muchos.
 
 ## Un camino que se dobla
 
@@ -43,7 +43,7 @@ La cuenta es una lista de comparaciones. Se toma cada paso de la violeta con cad
 
 Ahora juntemos las dos ideas. Una flecha que puede girar hacia dos lados, como el libro. Los pasos de la violeta la giran alrededor de un eje; los de la verde, alrededor de otro.
 
-Si una de las dos series no se mueve, la flecha gira siempre alrededor del mismo eje y volvemos al círculo del [capítulo 3](03_memoria_y_raiz_unitaria.html). Si se mueven las dos, aparece una tercera dirección que
+Si una de las dos series no se mueve, la flecha gira siempre alrededor del mismo eje y volvemos al círculo del [capítulo 1](01_una_serie_es_un_camino.html). Si se mueven las dos, aparece una tercera dirección que
 no es de ninguna: la **altura**. Ahí queda anotado el orden.
 
 <div class="figura" data-figura="esfera"></div>
@@ -72,9 +72,9 @@ Imaginá que el mismo golpe les llega a las dos series **en el mismo momento**. 
 
 <div class="figura" data-figura="lenta"></div>
 
-<p class="pie">A la izquierda, la correlación corrida: las barras violetas comparan a la violeta con lo que la verde hace después, y las verdes, al revés. A la derecha, el área promedio según el largo de la ventana. Calculado con la fórmula, sin simular.</p>
+<p class="pie">A la izquierda, la correlación corrida: las barras violetas comparan a la violeta con lo que la verde hace después, y las verdes, al revés. A la derecha, el área promedio según el largo del tramo. Calculado con la fórmula, sin simular.</p>
 
-El dibujo dice que la violeta va antes: el área es 4,0 en ventanas de 8 pasos. Pero ninguna fue antes. Lo que vemos es la memoria de la verde, que sigue mostrando un golpe viejo.
+El dibujo dice que la violeta va antes: el área es 4,0 en tramos de 8 pasos. Pero ninguna fue antes. Lo que vemos es la memoria de la verde, que sigue mostrando un golpe viejo.
 
 La solución es sacarle a cada serie su propia memoria **antes** de compararlas. Se ajusta un modelo a cada una por separado y nos quedamos con lo que el modelo no pudo prever: los golpes. Probá con «sin la memoria de cada una»:
 la falsa ventaja desaparece. Y si la verde de verdad llega tarde, la ventaja queda.
@@ -83,19 +83,19 @@ Es un consejo viejo, de Haugh (1976), y se saltea seguido.
 
 ## Con datos reales
 
-Tomemos el consumo, el PBI y el desempleo de Estados Unidos, por trimestre, desde 1959 hasta 2009. Usamos los cambios de un trimestre al otro. Al desempleo le cambiamos el signo, para que suba cuando la economía mejora.
+Tomemos el consumo, el producto y el desempleo de Estados Unidos, por trimestre, desde 1959 hasta 2009. Usamos los cambios de un trimestre al otro. Al desempleo le cambiamos el signo, para que suba cuando la economía mejora.
 
 <div class="figura" data-figura="reales"></div>
 
 <p class="pie">La franja gris es lo que da el azar 95 de cada 100 veces: se mezclan las fechas, siempre las mismas para las dos series, y se vuelve a medir.</p>
 
-Empezá por el PBI y el desempleo. Tal cual, parece un caso de libro: el área es 2,58 y el azar rara vez pasa de 0,85. El PBI iría antes. Ahora sacales la memoria: queda en 0,38 y el azar llega hasta 1,02. **La ventaja se fue.** El desempleo es
+Empezá por el producto y el desempleo. Tal cual, parece un caso de libro: el área es 2,58 y el azar rara vez pasa de 0,85. El producto iría antes. Ahora sacales la memoria: queda en 0,38 y el azar llega hasta 1,02. **La ventaja se fue.** El desempleo es
 lento, y eso era casi todo.
 
-Ahora el consumo y el PBI. Tal cual da 1,72. Sin la memoria de cada una da 1,77, y el azar llega hasta 0,98. Acá la ventaja **resiste**, en las 11 ventanas que probamos. Va en línea con algo
-conocido: Cochrane (1994) mostró que mirar el consumo ayuda a pronosticar el PBI.
+Ahora el consumo y el producto. Tal cual da 1,72. Sin la memoria de cada una da 1,77, y el azar llega hasta 0,98. Acá la ventaja **resiste**, en los 11 largos de tramo que probamos. Va en línea con algo
+conocido: Cochrane (1994) mostró que mirar el consumo ayuda a pronosticar el producto.
 
-¿El consumo empuja al PBI? No necesariamente. El consumo es dos tercios del PBI, así que no son dos cosas separadas. Y además la gente gasta según lo que espera ganar: puede ir antes porque ve venir algo, no porque lo cause.
+¿El consumo empuja al producto? No necesariamente. El consumo es dos tercios del producto, así que no son dos cosas separadas. Y además la gente gasta según lo que espera ganar: puede ir antes porque ve venir algo, no porque lo cause.
 
 ## La película al revés
 
@@ -130,7 +130,7 @@ Comparamos las dos cosas con historias simuladas de 200 pasos, donde la violeta 
 
 Granger gana en todo. El área suma muchas demoras posibles, y casi todas son ruido. La última fila es peor: cuando cada una empuja a la otra, el área **no ve nada**, porque es un saldo y los dos lados se cancelan.
 
-Pasa con los datos reales. Para el PBI y el desempleo, la prueba de Granger dice que cada uno ayuda a pronosticar al otro. Para el consumo y el PBI dice que el consumo ayuda y el PBI no, lo mismo que el dibujo.
+Pasa con los datos reales. Para el producto y el desempleo, la prueba de Granger dice que cada uno ayuda a pronosticar al otro. Para el consumo y el producto dice que el consumo ayuda y el producto no, lo mismo que el dibujo.
 
 Entonces: el dibujo sirve para entender qué es ir antes. Para decidir, Granger.
 
@@ -150,7 +150,7 @@ Entonces: el dibujo sirve para entender qué es ir antes. Para decidir, Granger.
 
 | la pregunta | con la cuenta | con el dibujo |
 |---|---|---|
-| ¿importa el orden? | el producto cambia si se da vuelta | el libro no queda igual |
+| ¿importa el orden? | multiplicar en el otro orden da otra cosa | el libro no queda igual |
 | ¿quién va antes? | correlación corrida, de un lado y del otro | la panza del camino; la altura en la esfera |
 | ¿llega tarde o es lenta? | sacar la memoria de cada una | la altura resiste o desaparece |
 | ¿ayuda a pronosticar? | prueba de Granger | no lo decide |
@@ -169,7 +169,7 @@ Entonces: el dibujo sirve para entender qué es ir antes. Para decidir, Granger.
 
 1. Entre 40 y 45 grados. Con 45 terminan a 33,7.
 2. Cambian el lado y el signo: antes iba primero la violeta y ahora la verde. El tamaño es el mismo.
-3. Pasa de 4,0 a 4,5 en ventanas de 8. Sin la memoria da cero, igual que antes.
+3. Pasa de 4,0 a 4,5 en tramos de 8. Sin la memoria da cero, igual que antes.
 4. No. Los dos vienen de la lluvia: la gente mira el pronóstico y compra antes. Es el relámpago y el trueno.
 5. No. Puede que cada una siga a la otra y se cancelen. Hay que mirar las barras o usar la prueba de Granger.
 
@@ -179,12 +179,12 @@ Entonces: el dibujo sirve para entender qué es ir antes. Para decidir, Granger.
 <p><strong>Nota técnica.</strong> La flecha con dos ejes es un cuaternión de largo 1: cada paso multiplica por exp(<em>s</em>·(<em>u</em> i + <em>v</em> j)), con <em>u</em> y <em>v</em> los pasos de las dos series. Vive en una esfera
 de cuatro dimensiones; el dibujo muestra tres de sus coordenadas, y la altura es la de k = i·j. Un cuerpo gira el doble que su cuaternión, y por eso <em>s</em> es medio giro. Con <em>s</em> chico, la altura es
 2<em>s</em>² por el área; con giros grandes se queda corta y se mezcla con el resto.</p>
-<p>El área promedio en ventanas de <em>N</em> pasos es ½·Σ (<em>N</em> − <em>h</em>)·[<em>r</em>(<em>h</em>) − <em>r</em>(−<em>h</em>)], con <em>r</em> la correlación corrida. Es una identidad: el área no agrega información a esas correlaciones, la ordena.
+<p>El área promedio en tramos de <em>N</em> pasos es ½·Σ (<em>N</em> − <em>h</em>)·[<em>r</em>(<em>h</em>) − <em>r</em>(−<em>h</em>)], con <em>r</em> la correlación corrida. Es una identidad: el área no agrega información a esas correlaciones, la ordena.
 Como resumen de caminos se usa en el método de las firmas (Chevyrev y Kormilitzin).</p>
 <p>Una serie lineal con golpes normales es igual al derecho y al revés (Weiss, 1975). Para ver el sentido del tiempo de una serie sola hay que mirar más que correlaciones; por ejemplo, compararla con su propio cuadrado, que es la
 idea de la prueba de Ramsey y Rothman (1996).</p>
 <p>La memoria de cada serie se sacó con un modelo autorregresivo con los rezagos que elige el criterio de Akaike. Los pasos se miden en desvíos de cada serie. La franja sale de 1.000 mezclas de fechas; la prueba de Granger usa dos rezagos. En la comparación, los
-valores críticos se simularon para que las dos se equivoquen el 5 % de las veces cuando no hay nada, y el área usa ventanas de 8.</p>
+valores críticos se simularon para que las dos se equivoquen el 5 % de las veces cuando no hay nada, y el área usa tramos de 8.</p>
 </div>
 
 ## Para seguir leyendo
@@ -196,4 +196,4 @@ valores críticos se simularon para que las dos se equivoquen el 5 % de las vece
 - J. B. Ramsey y P. Rothman (1996), «Time Irreversibility and Business Cycle Asymmetry», *Journal of Money, Credit and Banking* 28.
 - I. Chevyrev y A. Kormilitzin, «A Primer on the Signature Method in Machine Learning».
 
-**Los datos.** Consumo, PBI y desempleo de Estados Unidos (1959 a 2009) y manchas solares (1700 a 2008), de la librería statsmodels, que los declara de dominio público.
+**Los datos.** Consumo, producto y desempleo de Estados Unidos (1959 a 2009) y manchas solares (1700 a 2008), de la librería statsmodels, que los declara de dominio público.

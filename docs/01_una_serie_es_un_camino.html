@@ -64,12 +64,12 @@ queda igual que al principio. <strong>Dos lugares muy distintos pueden dar la mi
 </div>
 
 <h2>Con datos reales: un abanico que se cierra</h2>
-<p>¿De dónde sacamos muchas flechas, si tenemos una sola serie? Cortándola en pedazos. Tomamos todos los pedazos de seis meses: de enero a julio, de febrero a agosto, y así. Cada uno sube o baja algo, y eso da una flecha.</p>
+<p>¿De dónde sacamos muchas flechas, si tenemos una sola serie? Cortándola en <strong>tramos</strong>. Tomamos todos los tramos de seis meses: de enero a julio, de febrero a agosto, y así. Cada uno sube o baja algo, y eso da una flecha.</p>
 <div class="figura" data-figura="anio"></div>
 
-<p class="pie">A la izquierda, una flecha por cada pedazo y la flecha promedio. A la derecha, cuánto mide el promedio según el largo de los pedazos. Sonda: 0,3, o sea 17 grados por unidad.</p>
+<p class="pie">A la izquierda, una flecha por cada tramo y la flecha promedio. A la derecha, cuánto mide el promedio según el largo de los tramos. Sonda: 0,3, o sea 17 grados por unidad.</p>
 
-<p>Con pedazos de 6 meses hay desacuerdo: el 53 % sube y el resto baja, y la flecha promedio mide 0,42. Ahora llevalo a 12 meses. <strong>El abanico se cierra</strong>: el 98 % sube, y casi todos en la misma medida. La flecha mide 0,98. Seguí hasta 18 y se
+<p>Con tramos de 6 meses hay desacuerdo: el 53 % sube y el resto baja, y la flecha promedio mide 0,42. Ahora llevalo a 12 meses. <strong>El abanico se cierra</strong>: el 98 % sube, y casi todos en la misma medida. La flecha mide 0,98. Seguí hasta 18 y se
 abre otra vez, hasta 0,41. En 24 se vuelve a cerrar.</p>
 <p>Lo que estás viendo son las estaciones. En primavera y verano del hemisferio norte las plantas crecen y sacan dióxido de carbono del aire; en otoño e invierno lo devuelven. Entre mayo y octubre baja 5,5 unidades, en promedio.
 Si comparás enero con julio, mezclás estaciones. Si comparás enero con enero, la estación es la misma y desaparece.</p>
@@ -79,9 +79,9 @@ los 36, a 3,9: siempre 1,3 por año.</p>
 de bien. La ventaja es verlas juntas.</p>
 <h2>Dónde engaña el dibujo</h2>
 <p><strong>La flecha da vueltas.</strong> Con una sonda grande, subir mucho y no subir nada pueden verse igual. Antes de creerle a un abanico, probá con una sonda más chica.</p>
-<p><strong>Mira las puntas, no el medio.</strong> La flecha de un pedazo guarda cuánto se movió la serie entre el principio y el final. Si en el medio subió hasta el cielo y volvió, no se entera.</p>
+<p><strong>Mira las puntas, no el medio.</strong> La flecha de un tramo guarda cuánto se movió la serie entre el principio y el final. Si en el medio subió hasta el cielo y volvió, no se entera.</p>
 <p><strong>Una flecha corta no dice por qué.</strong> El desacuerdo puede venir del azar, de las estaciones o de que la serie cambió con los años. Acá supimos que eran las estaciones porque el abanico se cierra a los 12 meses, y no por verlo abierto a los 6.</p>
-<p><strong>Los pedazos se pisan.</strong> El que va de enero a julio y el que va de febrero a agosto comparten cinco meses. Son muchas flechas, pero no son independientes.</p>
+<p><strong>Los tramos se pisan.</strong> El que va de enero a julio y el que va de febrero a agosto comparten cinco meses. Son muchas flechas, pero no son independientes.</p>
 <h2>En resumen</h2>
 <div class="tabla"><table>
 <thead>
@@ -126,7 +126,7 @@ queremos saber cuál se mueve primero, el <a href="07_antes_y_despues.html">cap�
 <li>En «Armá tu serie», hacé dos caminos distintos que dejen la flecha en el mismo lugar. ¿Qué tienen en común?</li>
 <li>¿Cuántos pasos «Sube» hacen falta para que la flecha vuelva a apuntar a la derecha?</li>
 <li>En el promedio, abrí las flechas a 180 grados y después a 360. ¿Cuánto mide en cada caso?</li>
-<li>Un kiosco vende mucho los lunes y poco los demás días. Si cortás la serie diaria en pedazos, ¿con qué largo se cierra el abanico?</li>
+<li>Un kiosco vende mucho los lunes y poco los demás días. Si cortás la serie diaria en tramos, ¿con qué largo se cierra el abanico?</li>
 <li>Si mezclás los números de la lotería de todo el año, ¿se pierde algo?</li>
 </ol>
 <details>
@@ -142,7 +142,7 @@ queremos saber cuál se mueve primero, el <a href="07_antes_y_despues.html">cap�
 </details>
 
 <div class="nota">
-<p><strong>Nota técnica.</strong> La flecha de una serie es e<sup>i·s·(x<sub>t</sub> − x<sub>0</sub>)</sup>, y z es el promedio de esas flechas. Con pedazos de una serie, es la función característica empírica de los cambios a <em>N</em> meses. Si los cambios
+<p><strong>Nota técnica.</strong> La flecha de una serie es e<sup>i·s·(x<sub>t</sub> − x<sub>0</sub>)</sup>, y z es el promedio de esas flechas. Con tramos de una serie, es la función característica empírica de los cambios a <em>N</em> meses. Si los cambios
 son normales con media <em>m</em> y varianza <em>v</em>, su ángulo es <em>s·m</em> y su largo, e<sup>−s²v/2</sup>.</p>
 <p>Leer un camino por lo que le hace a algo que arrastra, en vez de por sus valores, es una idea con nombre: el <em>desarrollo</em> de un camino. Viene de Chen (1957) y está en la base de la teoría de <em>rough paths</em> de Lyons (1998). El promedio de los desarrollos es la función
 característica de caminos de Chevyrev y Lyons (2016). Este libro usa la versión más chica de esa idea, con una flecha en el círculo y, en el capítulo 7, en la esfera, y la explica con las preguntas de la econometría.</p>

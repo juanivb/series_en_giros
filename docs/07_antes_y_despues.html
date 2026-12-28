@@ -7,7 +7,7 @@
 <p class="pregunta">Dos cosas se mueven juntas. ¿Cuál se mueve primero?</p>
 
 <p>A la comida le podés poner la sal y después la pimienta, o al revés: queda igual. Con las medias y los zapatos no pasa lo mismo. Hay cosas en las que el orden no importa y cosas en las que sí.</p>
-<p>Hasta acá usamos una flecha que gira sobre un círculo, y en un círculo el orden no importa. Girar 30 grados y después 50 es lo mismo que girar 50 y después 30. Por eso el dibujo no podía decir nada sobre qué pasó antes.</p>
+<p>Hasta acá usamos una flecha que gira sobre un círculo, y en un círculo el orden no importa. Girar 30 grados y después 50 es lo mismo que girar 50 y después 30. Por eso una flecha sola dice cuánto se movió la serie, y no qué paso vino antes.</p>
 <p>Para verlo hay que salir del círculo.</p>
 <h2>Un libro que se da vuelta</h2>
 <p>Agarrá un libro. Giralo un cuarto de vuelta hacia adelante y después un cuarto de vuelta al costado. Ahora empezá de nuevo y hacé los mismos dos giros en el otro orden.</p>
@@ -16,8 +16,8 @@
 <p class="pie">El mismo libro y los mismos dos giros. Sólo cambia cuál se hace primero.</p>
 
 <p>No quedan igual: terminan a 120 grados uno del otro.</p>
-<p>Ahora hacé giros más chicos. Con dos giros de 20 grados, la diferencia es de 6,9. Con dos de 10, de 1,7. A la mitad de giro, la cuarta parte de diferencia. <strong>El orden deja una huella, pero chica</strong>: es el
-producto de los dos giros. Para que se note, hay que juntar muchos.</p>
+<p>Ahora hacé giros más chicos. Con dos giros de 20 grados, la diferencia es de 6,9. Con dos de 10, de 1,7. A la mitad de giro, la cuarta parte de diferencia. <strong>El orden deja una huella, pero chica</strong>: su tamaño
+sale de multiplicar los dos giros. Para que se note, hay que juntar muchos.</p>
 <h2>Un camino que se dobla</h2>
 <p>Volvamos a las series. Tenemos dos, una violeta y una verde, y las dos suben. Si una se mueve antes que la otra, ¿dónde se ve?</p>
 <p>Dibujemos las dos a la vez: la violeta hacia la derecha y la verde hacia arriba. Queda un camino en el plano.</p>
@@ -33,7 +33,7 @@ producto de los dos giros. Para que se note, hay que juntar muchos.</p>
 
 <h2>Del círculo a la esfera</h2>
 <p>Ahora juntemos las dos ideas. Una flecha que puede girar hacia dos lados, como el libro. Los pasos de la violeta la giran alrededor de un eje; los de la verde, alrededor de otro.</p>
-<p>Si una de las dos series no se mueve, la flecha gira siempre alrededor del mismo eje y volvemos al círculo del <a href="03_memoria_y_raiz_unitaria.html">capítulo 3</a>. Si se mueven las dos, aparece una tercera dirección que
+<p>Si una de las dos series no se mueve, la flecha gira siempre alrededor del mismo eje y volvemos al círculo del <a href="01_una_serie_es_un_camino.html">capítulo 1</a>. Si se mueven las dos, aparece una tercera dirección que
 no es de ninguna: la <strong>altura</strong>. Ahí queda anotado el orden.</p>
 <div class="figura" data-figura="esfera"></div>
 
@@ -55,23 +55,23 @@ se parecen con la violeta antes, menos lo que se parecen con la verde antes.</p>
 <p>Imaginá que el mismo golpe les llega a las dos series <strong>en el mismo momento</strong>. La violeta lo muestra y listo. La verde es lenta: lo va soltando de a poco, como en el capítulo 3.</p>
 <div class="figura" data-figura="lenta"></div>
 
-<p class="pie">A la izquierda, la correlación corrida: las barras violetas comparan a la violeta con lo que la verde hace después, y las verdes, al revés. A la derecha, el área promedio según el largo de la ventana. Calculado con la fórmula, sin simular.</p>
+<p class="pie">A la izquierda, la correlación corrida: las barras violetas comparan a la violeta con lo que la verde hace después, y las verdes, al revés. A la derecha, el área promedio según el largo del tramo. Calculado con la fórmula, sin simular.</p>
 
-<p>El dibujo dice que la violeta va antes: el área es 4,0 en ventanas de 8 pasos. Pero ninguna fue antes. Lo que vemos es la memoria de la verde, que sigue mostrando un golpe viejo.</p>
+<p>El dibujo dice que la violeta va antes: el área es 4,0 en tramos de 8 pasos. Pero ninguna fue antes. Lo que vemos es la memoria de la verde, que sigue mostrando un golpe viejo.</p>
 <p>La solución es sacarle a cada serie su propia memoria <strong>antes</strong> de compararlas. Se ajusta un modelo a cada una por separado y nos quedamos con lo que el modelo no pudo prever: los golpes. Probá con «sin la memoria de cada una»:
 la falsa ventaja desaparece. Y si la verde de verdad llega tarde, la ventaja queda.</p>
 <p>Es un consejo viejo, de Haugh (1976), y se saltea seguido.</p>
 <h2>Con datos reales</h2>
-<p>Tomemos el consumo, el PBI y el desempleo de Estados Unidos, por trimestre, desde 1959 hasta 2009. Usamos los cambios de un trimestre al otro. Al desempleo le cambiamos el signo, para que suba cuando la economía mejora.</p>
+<p>Tomemos el consumo, el producto y el desempleo de Estados Unidos, por trimestre, desde 1959 hasta 2009. Usamos los cambios de un trimestre al otro. Al desempleo le cambiamos el signo, para que suba cuando la economía mejora.</p>
 <div class="figura" data-figura="reales"></div>
 
 <p class="pie">La franja gris es lo que da el azar 95 de cada 100 veces: se mezclan las fechas, siempre las mismas para las dos series, y se vuelve a medir.</p>
 
-<p>Empezá por el PBI y el desempleo. Tal cual, parece un caso de libro: el área es 2,58 y el azar rara vez pasa de 0,85. El PBI iría antes. Ahora sacales la memoria: queda en 0,38 y el azar llega hasta 1,02. <strong>La ventaja se fue.</strong> El desempleo es
+<p>Empezá por el producto y el desempleo. Tal cual, parece un caso de libro: el área es 2,58 y el azar rara vez pasa de 0,85. El producto iría antes. Ahora sacales la memoria: queda en 0,38 y el azar llega hasta 1,02. <strong>La ventaja se fue.</strong> El desempleo es
 lento, y eso era casi todo.</p>
-<p>Ahora el consumo y el PBI. Tal cual da 1,72. Sin la memoria de cada una da 1,77, y el azar llega hasta 0,98. Acá la ventaja <strong>resiste</strong>, en las 11 ventanas que probamos. Va en línea con algo
-conocido: Cochrane (1994) mostró que mirar el consumo ayuda a pronosticar el PBI.</p>
-<p>¿El consumo empuja al PBI? No necesariamente. El consumo es dos tercios del PBI, así que no son dos cosas separadas. Y además la gente gasta según lo que espera ganar: puede ir antes porque ve venir algo, no porque lo cause.</p>
+<p>Ahora el consumo y el producto. Tal cual da 1,72. Sin la memoria de cada una da 1,77, y el azar llega hasta 0,98. Acá la ventaja <strong>resiste</strong>, en los 11 largos de tramo que probamos. Va en línea con algo
+conocido: Cochrane (1994) mostró que mirar el consumo ayuda a pronosticar el producto.</p>
+<p>¿El consumo empuja al producto? No necesariamente. El consumo es dos tercios del producto, así que no son dos cosas separadas. Y además la gente gasta según lo que espera ganar: puede ir antes porque ve venir algo, no porque lo cause.</p>
 <h2>La película al revés</h2>
 <p>Hasta acá comparamos dos series. ¿Y una sola? ¿Tiene un antes y un después?</p>
 <p>Pensá en una película. Si ves un vaso que se rompe, sabés si la están pasando al revés. Si ves olas en el mar, quizás no. Con las series pasa igual. Ésta es la cantidad de manchas del Sol, que sube y baja cada once años.</p>
@@ -118,7 +118,7 @@ conocido: Cochrane (1994) mostró que mirar el consumo ayuda a pronosticar el PB
 </tbody>
 </table></div>
 <p>Granger gana en todo. El área suma muchas demoras posibles, y casi todas son ruido. La última fila es peor: cuando cada una empuja a la otra, el área <strong>no ve nada</strong>, porque es un saldo y los dos lados se cancelan.</p>
-<p>Pasa con los datos reales. Para el PBI y el desempleo, la prueba de Granger dice que cada uno ayuda a pronosticar al otro. Para el consumo y el PBI dice que el consumo ayuda y el PBI no, lo mismo que el dibujo.</p>
+<p>Pasa con los datos reales. Para el producto y el desempleo, la prueba de Granger dice que cada uno ayuda a pronosticar al otro. Para el consumo y el producto dice que el consumo ayuda y el producto no, lo mismo que el dibujo.</p>
 <p>Entonces: el dibujo sirve para entender qué es ir antes. Para decidir, Granger.</p>
 <h2>Dónde engaña el dibujo</h2>
 <p><strong>Ir antes no es causar.</strong> El relámpago va antes que el trueno, y no lo causa. A los dos los causa el rayo. Esto engaña al dibujo y también a la prueba de Granger, que a pesar de su fama mide si algo ayuda a pronosticar.</p>
@@ -138,7 +138,7 @@ conocido: Cochrane (1994) mostró que mirar el consumo ayuda a pronosticar el PB
 <tbody>
 <tr>
   <td>¿importa el orden?</td>
-  <td>el producto cambia si se da vuelta</td>
+  <td>multiplicar en el otro orden da otra cosa</td>
   <td>el libro no queda igual</td>
 </tr>
 <tr>
@@ -177,7 +177,7 @@ conocido: Cochrane (1994) mostró que mirar el consumo ayuda a pronosticar el PB
 <ol>
 <li>Entre 40 y 45 grados. Con 45 terminan a 33,7.</li>
 <li>Cambian el lado y el signo: antes iba primero la violeta y ahora la verde. El tamaño es el mismo.</li>
-<li>Pasa de 4,0 a 4,5 en ventanas de 8. Sin la memoria da cero, igual que antes.</li>
+<li>Pasa de 4,0 a 4,5 en tramos de 8. Sin la memoria da cero, igual que antes.</li>
 <li>No. Los dos vienen de la lluvia: la gente mira el pronóstico y compra antes. Es el relámpago y el trueno.</li>
 <li>No. Puede que cada una siga a la otra y se cancelen. Hay que mirar las barras o usar la prueba de Granger.</li>
 </ol>
@@ -187,12 +187,12 @@ conocido: Cochrane (1994) mostró que mirar el consumo ayuda a pronosticar el PB
 <p><strong>Nota técnica.</strong> La flecha con dos ejes es un cuaternión de largo 1: cada paso multiplica por exp(<em>s</em>·(<em>u</em> i + <em>v</em> j)), con <em>u</em> y <em>v</em> los pasos de las dos series. Vive en una esfera
 de cuatro dimensiones; el dibujo muestra tres de sus coordenadas, y la altura es la de k = i·j. Un cuerpo gira el doble que su cuaternión, y por eso <em>s</em> es medio giro. Con <em>s</em> chico, la altura es
 2<em>s</em>² por el área; con giros grandes se queda corta y se mezcla con el resto.</p>
-<p>El área promedio en ventanas de <em>N</em> pasos es ½·Σ (<em>N</em> − <em>h</em>)·[<em>r</em>(<em>h</em>) − <em>r</em>(−<em>h</em>)], con <em>r</em> la correlación corrida. Es una identidad: el área no agrega información a esas correlaciones, la ordena.
+<p>El área promedio en tramos de <em>N</em> pasos es ½·Σ (<em>N</em> − <em>h</em>)·[<em>r</em>(<em>h</em>) − <em>r</em>(−<em>h</em>)], con <em>r</em> la correlación corrida. Es una identidad: el área no agrega información a esas correlaciones, la ordena.
 Como resumen de caminos se usa en el método de las firmas (Chevyrev y Kormilitzin).</p>
 <p>Una serie lineal con golpes normales es igual al derecho y al revés (Weiss, 1975). Para ver el sentido del tiempo de una serie sola hay que mirar más que correlaciones; por ejemplo, compararla con su propio cuadrado, que es la
 idea de la prueba de Ramsey y Rothman (1996).</p>
 <p>La memoria de cada serie se sacó con un modelo autorregresivo con los rezagos que elige el criterio de Akaike. Los pasos se miden en desvíos de cada serie. La franja sale de 1.000 mezclas de fechas; la prueba de Granger usa dos rezagos. En la comparación, los
-valores críticos se simularon para que las dos se equivoquen el 5 % de las veces cuando no hay nada, y el área usa ventanas de 8.</p>
+valores críticos se simularon para que las dos se equivoquen el 5 % de las veces cuando no hay nada, y el área usa tramos de 8.</p>
 </div>
 
 <h2>Para seguir leyendo</h2>
@@ -204,7 +204,7 @@ valores críticos se simularon para que las dos se equivoquen el 5 % de las ve
 <li>J. B. Ramsey y P. Rothman (1996), «Time Irreversibility and Business Cycle Asymmetry», <em>Journal of Money, Credit and Banking</em> 28.</li>
 <li>I. Chevyrev y A. Kormilitzin, «A Primer on the Signature Method in Machine Learning».</li>
 </ul>
-<p><strong>Los datos.</strong> Consumo, PBI y desempleo de Estados Unidos (1959 a 2009) y manchas solares (1700 a 2008), de la librería statsmodels, que los declara de dominio público.</p>
+<p><strong>Los datos.</strong> Consumo, producto y desempleo de Estados Unidos (1959 a 2009) y manchas solares (1700 a 2008), de la librería statsmodels, que los declara de dominio público.</p>
 
 <nav class="pasos" aria-label="Capítulos vecinos"><a href="06_volatilidad.html">Antes: 6. Volatilidad</a><a href="08_dos_series_y_cointegracion.html">Después: 8. Dos series y cointegración</a></nav></main>
 <script src="js/nucleo.js"></script>
