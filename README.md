@@ -2,7 +2,7 @@
 
 Un libro introductorio de series de tiempo, en forma de sitio web. Dibuja los conceptos fundamentales con un mismo objeto: una flecha que gira con cada paso de la serie (z).
 
-**Estado:** están completos los capítulos 1 (Una serie es un camino), 2 (Ruido blanco y paseo al azar), 3 (Memoria y raíz unitaria, el modelo para los demás), 4 (Estacionariedad y relojes), 5 (Ergodicidad), 6 (Volatilidad), 7 (Antes y después), 8 (Dos series y cointegración) y 9 (Golpes y respuestas). Falta el 10, que está en `indice.json`, sin escribir.
+**Estado:** está completo. Los capítulos son 1 (Una serie es un camino), 2 (Ruido blanco y paseo al azar), 3 (Memoria y raíz unitaria, el modelo para los demás), 4 (Estacionariedad y relojes), 5 (Ergodicidad), 6 (Volatilidad), 7 (Antes y después), 8 (Dos series y cointegración), 9 (Golpes y respuestas) y 10 (Dónde engaña el dibujo). Son los diez que tenía el plan.
 
 ## Ver el sitio
 
@@ -39,9 +39,11 @@ python3 verificaciones/texto_cap08.py
 python3 verificaciones/cap09.py
 python3 verificaciones/cap09_robustas.py
 python3 verificaciones/texto_cap09.py
+python3 verificaciones/cap10.py
+python3 verificaciones/texto_cap10.py
 ```
 
-El primero compara las cuentas de las figuras con las fórmulas. El segundo calcula los números del capítulo (`cap03.json`). El tercero comprueba que el texto diga esos números. Los demás hacen lo mismo para los capítulos 1, 2, 4, 5, 6, 7, 8 y 9. `cap04.py` usa la regla que deja `cap06.py` en `datos/volatilidad.json`. `cap09_robustas.py` compara la flecha con las regresiones robustas, con el criterio fijado antes en `cap09_robustas_CRITERIO.md`; dio empate.
+El primero compara las cuentas de las figuras con las fórmulas. El segundo calcula los números del capítulo (`cap03.json`). El tercero comprueba que el texto diga esos números. Los demás hacen lo mismo para los capítulos 1, 2, 4, 5, 6, 7, 8, 9 y 10. `cap04.py` usa la regla que deja `cap06.py` en `datos/volatilidad.json`. `cap09_robustas.py` compara la flecha con las regresiones robustas, con el criterio fijado antes en `cap09_robustas_CRITERIO.md`; dio empate.
 
 `verificaciones/cap09_base.py` es la primera cuenta que se hizo para el capítulo 9. Quedó como antecedente: ahí el rival era débil.
 

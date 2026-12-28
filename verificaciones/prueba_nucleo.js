@@ -67,6 +67,14 @@ for (const phi of [0.8, 1]) {
   let mayor = 0; for (let t = 20; t <= x.length; t++) mayor = Math.max(mayor, N.porFlecha(x.slice(t - 20, t), 0.5)); ver("euro, volatilidad más alta", mayor, J.euro.mas_agitado[1], 0.0051);
   const v = N.filtro(x, w, a, b), q = x.map((z, t) => z / v[t]), d = N.desvio(q); ver("euro, días locos antes de dividir", m.filter((z) => z > 3).length, J.regla.tres_o_mas[0], 0); ver("y después", q.filter((z) => Math.abs(z) > 3 * d).length, J.regla.tres_o_mas[1], 0);
   const g = N.golpes(1, 200000, 61, "parejos")[0], r = N.regla(g, 0.05, 0.1, 0.85); ver("la regla mantiene la varianza en 1", N.raizCuadrados(r.paso) ** 2, 1, 0.05); }
+// capítulo 10: los engaños, contra Python
+{ const J = require("./cap10.json"), fs = require("fs"), g = Math.PI / 180, lee = (f, k) => fs.readFileSync(__dirname + "/../datos/" + f, "utf8").trim().split("\n").slice(1).map((l) => +l.split(",")[k]);
+  for (const [a, b] of [[350, -10], [190, -170], [180, 180], [360, 0], [45, 45], [725, 5], [0, 0]]) ver(`un giro de ${a} grados se ve como`, N.visto(a * g) / g, b, 1e-9);
+  ver("un golpe chico pesa como en la varianza", N.peso(0.1, 0.5), 0.01, 1e-5); ver("el tope", N.peso(Math.PI / 0.5, 0.5), J.peso.tope, 1e-9); ver("una vuelta entera no pesa", N.peso((2 * Math.PI) / 0.5, 0.5), 0, 1e-9); ver("el día mayor del euro", N.peso(J.peso.dia_mayor[1], 0.5), J.peso.dia_mayor[3], 0.51);
+  const m = lee("manchas.csv", 1), d = m.slice(1).map((v, t) => v - m[t]), u = N.desvio(d), y = d.map((v) => v / u), r = y.slice().reverse().map((v) => -v), ab = (x, n) => N.abertura(N.flecha(N.ventanas(N.camino(x, 1), n, 1), 0.4).largo, 0.4);
+  for (const n of [1, 5, 11]) { ver(`manchas, apertura en ${n} años`, ab(y, n), J.manchas.apertura[n][0], 0.051); ver(`y al revés, en ${n} años`, ab(r, n), ab(y, n), 1e-9); }
+  const x = N.golpes(1, 400, 91, "parejos")[0], c = N.camino(Array.from(x, (v) => (v - x.reduce((a, q) => a + q, 0) / 400) / N.desvio(x)), 1), A = (n) => N.abertura(N.flecha(N.ventanas(c, n, 1), 0.3).largo, 0.3); ver("cuánto se aparta un largo, por los dos caminos", N.aparte(x, [7], 0.3)[0], Math.log(A(7) / 7 / A(1)), 1e-9);
+  const z = N.mezclar(d, N.azar(5)); ver("mezclar no cambia los números", z.slice().sort((a, b) => a - b).reduce((a, v, i) => a + Math.abs(v - d.slice().sort((p, q) => p - q)[i]), 0), 0, 1e-12); }
 // los números que se muestran
 for (const [x, d, t] of [[-0.2, , "−0,20"], [-0.198, , "−0,20"], [-0.001, , "0,00"], [0, , "0,00"], [-0.4, 0, "0"], [-0.6, 0, "−1"], [1.255, 1, "1,3"], [-0.04, 1, "0,0"], [12.5, 2, "12,50"]]) {
   const ok = N.num(x, d) === t; if (!ok) fallas++; console.log((ok ? "bien " : "FALLA") + ` se escribe ${x}: ${N.num(x, d)}`); }

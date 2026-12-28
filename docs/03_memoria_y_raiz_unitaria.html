@@ -34,32 +34,32 @@ y ves cuánto tarda en olvidarse.</p>
 <tbody>
 <tr>
   <td>0,5</td>
-  <td>0,1 %</td>
+  <td>0,1 %</td>
   <td>1 paso</td>
 </tr>
 <tr>
   <td>0,8</td>
-  <td>10,7 %</td>
+  <td>10,7 %</td>
   <td>3,1 pasos</td>
 </tr>
 <tr>
   <td>0,9</td>
-  <td>34,9 %</td>
+  <td>34,9 %</td>
   <td>6,6 pasos</td>
 </tr>
 <tr>
   <td>0,95</td>
-  <td>59,9 %</td>
+  <td>59,9 %</td>
   <td>13,5 pasos</td>
 </tr>
 <tr>
   <td>0,99</td>
-  <td>90,4 %</td>
+  <td>90,4 %</td>
   <td>69 pasos</td>
 </tr>
 <tr>
   <td>1</td>
-  <td>100 %</td>
+  <td>100 %</td>
   <td>nunca</td>
 </tr>
 </tbody>
@@ -101,7 +101,7 @@ x<sub>t</sub> − x<sub>t−1</sub>, sí son estables.</p>
 <p><strong>Con el dibujo.</strong> Una serie tiene raíz unitaria si su abanico no deja de abrirse.</p>
 </div>
 
-<p>En el paseo al azar la flecha promedio se acorta <strong>siempre en la misma proporción</strong>: con la sonda en 0,2, cada paso le saca un 2 %. Según la cuenta, a los 10 pasos mide 0,82; a los 40, 0,45;
+<p>En el paseo al azar la flecha promedio se acorta <strong>siempre en la misma proporción</strong>: con la sonda en 0,2, cada paso le saca un 2 %. Según la cuenta, a los 10 pasos mide 0,82; a los 40, 0,45;
 a los 120, 0,09. La de memoria 0,8, en cambio, llega a 0,95 en unos pocos pasos y se queda ahí. Con 120 series vas a ver valores que tiemblan alrededor de ésos.</p>
 <h3>De dónde sale ese número</h3>
 <p>Con golpes parejos (la campana de siempre) hay una fórmula corta:</p>
@@ -183,7 +183,7 @@ solo paso; la recta es un paseo al azar puro.</p>
 <p><strong>El Nilo.</strong> Es el caudal anual en Asuán, de 1871 a 1970. En un tramo de 1 año el abanico tiene una apertura de 1, por definición. En uno de 8 años, 1,3. En uno de 16,
 1,5. Casi no se abre: el río tiene años buenos y malos, pero no los acumula.</p>
 <p><strong>El producto de Estados Unidos,</strong> por trimestre, de 1959 a 2009 (en logaritmos, para que un paso sea un porcentaje). Acá pasan las dos cosas. El abanico <strong>gira</strong>, porque
-la economía crece en promedio 0,78 % por trimestre. Y <strong>se abre</strong>: a los 8 trimestres la apertura es 15,5. Es más que las 8 de un paseo puro, porque los buenos trimestres suelen
+la economía crece en promedio 0,78 % por trimestre. Y <strong>se abre</strong>: a los 8 trimestres la apertura es 15,5. Es más que las 8 de un paseo puro, porque los buenos trimestres suelen
 venir seguidos. La punta de la curva hay que mirarla con cuidado: en 203 trimestres sólo entran diez tramos de 20 que no se pisen.</p>
 <h3>La prueba de siempre</h3>
 <p>Para <em>decidir</em> si hay raíz unitaria existe una prueba clásica, la de Dickey y Fuller (1979). Pregunta si el nivel de hoy ayuda a anticipar el próximo paso: si una serie
@@ -194,7 +194,7 @@ La tabla usa la versión que descuenta la memoria de los pasos.</p>
 <tr>
   <th>serie</th>
   <th>resultado</th>
-  <th>valor crítico (5 %)</th>
+  <th>valor crítico (5 %)</th>
   <th>¿se descarta?</th>
 </tr>
 </thead>
@@ -235,7 +235,7 @@ informar.</p>
 <p class="pie">La apertura de una serie que olvida contra la del paseo al azar. La marca señala cuándo la primera ya se abrió la mitad que la segunda.</p>
 
 <p>Con memoria 0,8 las dos curvas se separan en 5 pasos. Con 0,95 hacen falta 17; con 0,98, 41; con 0,99, 81. Con pocos datos, ninguna herramienta las distingue bien. En una
-simulación nuestra con 100 datos y memoria 0,95, la prueba de Dickey y Fuller sólo descarta la raíz unitaria el 13 % de las veces; con 250 datos, el 48 %; con 500, el 97 %.
+simulación nuestra con 100 datos y memoria 0,95, la prueba de Dickey y Fuller sólo descarta la raíz unitaria el 13 % de las veces; con 250 datos, el 48 %; con 500, el 97 %.
 Cuando una prueba «no descarta» la raíz unitaria, eso no quiere decir que la haya.</p>
 <p><strong>Un escalón se disfraza.</strong> En 1899 el Nilo bajó de golpe: pasó de un promedio de 1098 a uno de 850. Una serie estable con un escalón en el medio tiene un golpe que no se
 olvidó, y su abanico se abre un poco más de lo que debería. Con el Nilo entero, la apertura a los 20 años es 1,6; desde 1899, es 1,0. Perron (1989) mostró que ignorar un

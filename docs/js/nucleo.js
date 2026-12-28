@@ -115,6 +115,17 @@
   function valePor(n, phi) { let a = 0, p = 1; for (let h = 1; h < n; h++) { p *= phi; a += (1 - h / n) * p; } return n / (1 + 2 * a); }
   // De todo lo que varía una tabla (una fila por historia), qué parte es diferencia entre los promedios de las filas.
   function entre(filas) { const m = (v) => v.reduce((a, q) => a + q, 0) / v.length, todo = filas.flatMap((f) => Array.from(f)), g = m(todo); return m(filas.map((f) => (m(Array.from(f)) - g) ** 2)) / m(todo.map((q) => (q - g) ** 2)); }
+  // Los engaños. Lo que se ve de un giro cuando sólo se miran el principio y el final: entre −π (sin incluirlo) y π.
+  const visto = (a) => a - 2 * Math.PI * Math.ceil((a - Math.PI) / (2 * Math.PI) - 1e-12);
+  // Cuánto pesa un golpe en la apertura. Con golpes chicos es x², como en la varianza; nunca pasa de 4/s².
+  const peso = (x, s) => (2 * (1 - Math.cos(s * x))) / (s * s);
+  function mezclar(x, u) { const y = Array.from(x); for (let i = y.length - 1; i > 0; i--) { const j = Math.floor(u() * (i + 1)); [y[i], y[j]] = [y[j], y[i]]; } return y; }
+  // Cuánto se aparta cada largo de lo que daría un paseo al azar: ln(apertura en N pasos / N veces la de uno), con los pasos centrados y de dispersión 1.
+  function aparte(x, largos, s) {
+    const n = x.length, m = x.reduce((a, q) => a + q, 0) / n, u = desvio(x), C = [1], K = [0]; let a = 0; for (const v of x) { a += (s * (v - m)) / u; C.push(Math.cos(a)); K.push(Math.sin(a)); }
+    const ab = (N) => { let c = 0, k = 0; for (let t = 0; t + N <= n; t++) { c += C[t + N] * C[t] + K[t + N] * K[t]; k += K[t + N] * C[t] - C[t + N] * K[t]; } return abertura(Math.hypot(c, k) / (n - N + 1), s); }, uno = ab(1);
+    return largos.map((N) => Math.log(ab(N) / N / uno));
+  }
   // Flecha promedio de una lista de desplazamientos: gira s radianes por unidad.
   function flecha(desplazamientos, s) {
     let c = 0, k = 0;
@@ -156,6 +167,6 @@
     const t = x.toFixed(d === undefined ? 2 : d);
     return (Number(t) === 0 ? t.replace("-", "") : t).replace(".", ",").replace("-", "−");
   }
-  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, regla, filtro, raizCuadrados, porFlecha, correlacion, porReloj, epocas, gente, valePor, entre, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
+  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, regla, filtro, raizCuadrados, porFlecha, correlacion, porReloj, epocas, gente, valePor, entre, visto, peso, mezclar, aparte, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
   if (typeof module !== "undefined" && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(typeof window !== "undefined" ? window : globalThis);

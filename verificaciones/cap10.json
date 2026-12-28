@@ -1,0 +1,103 @@
+{
+ "peso": {
+  "tope": 16.0,
+  "golpe_del_tope": 6.3,
+  "vuelta_entera": 12.6,
+  "dia_mayor": [
+   "2009-03-19",
+   8.05,
+   65,
+   13
+  ],
+  "giro_dia_mayor": [
+   231,
+   129
+  ],
+  "sonda_mitad": [
+   64,
+   159
+  ],
+  "uno_por_ciento": [
+   69,
+   15,
+   11
+  ]
+ },
+ "barrido": {
+  "0.5": {
+   "campana": 0.88,
+   "moneda": 0.88,
+   "euro": 0.89
+  },
+  "1.5": {
+   "campana": 0.32,
+   "moneda": 0.07,
+   "euro": 0.43
+  },
+  "3.14": {
+   "campana": 0.01,
+   "moneda": 1.0,
+   "euro": 0.12
+  }
+ },
+ "forma": {
+  "quietos": [
+   47,
+   38
+  ],
+  "locos": [
+   16,
+   0.44
+  ]
+ },
+ "manchas": {
+  "suben": 127,
+  "bajan": 180,
+  "diferencia_al_reves": 1.7763568394002505e-14,
+  "apertura": {
+   "1": [
+    1.0,
+    1.0
+   ],
+   "5": [
+    9.0,
+    4.8
+   ],
+   "11": [
+    1.7,
+    10.4
+   ]
+  }
+ },
+ "barajar": {
+  "pi": {
+   "mas_llamativo": 5,
+   "ese_largo": 9.4,
+   "buscando": 26.6,
+   "tres_pasos": 27.8
+  },
+  "nilo": {
+   "mas_llamativo": 8,
+   "ese_largo": 0.0,
+   "buscando": 0.0,
+   "tres_pasos": 0.0
+  },
+  "pbi": {
+   "mas_llamativo": 3,
+   "ese_largo": 0.0,
+   "buscando": 0.0,
+   "tres_pasos": 0.0
+  },
+  "manchas": {
+   "mas_llamativo": 10,
+   "ese_largo": 0.0,
+   "buscando": 0.0,
+   "tres_pasos": 0.0
+  }
+ },
+ "buscar": {
+  "un_largo": 5,
+  "alguno_de_19": 15,
+  "alguna_de_20_sueltas": 64
+ }
+}

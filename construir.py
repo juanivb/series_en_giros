@@ -1,6 +1,6 @@
 """Arma el sitio en docs/ a partir de textos/, sitio/ y datos/. Correr: python3 construir.py
 Necesita mistune (para pasar de Markdown a HTML). El sitio no pide nada de afuera: abre con doble clic, sin internet."""
-import csv, html, json, shutil
+import csv, html, json, re, shutil
 from pathlib import Path
 import mistune
 
@@ -20,6 +20,7 @@ def pagina(titulo, cuerpo, scripts=(), clase=""):
 
 def capitulo(c, previo, siguiente):
     cuerpo = md((R / "textos" / f"{c['archivo']}.md").read_text())
+    cuerpo = re.sub(r"(?<=\d) %", "\u202f%", cuerpo)  # que el % no quede solo en otro renglón
     cuerpo = cuerpo.replace("<table>", '<div class="tabla"><table>').replace("</table>", "</table></div>")
     def paso(x, rot):
         if not x: return "<span></span>"
@@ -51,7 +52,7 @@ nilo = [(int(a["anio"]), int(a["caudal"])) for a in csv.DictReader(open(R / "dat
 pbi = [float(a["pbi_real"]) for a in csv.DictReader(open(R / "datos" / "pbi_eeuu.csv"))]
 ci = list(csv.DictReader(open(R / "datos" / "consumo_ingreso.csv"))); em = list(csv.DictReader(open(R / "datos" / "empresas.csv")))
 (D / "js" / "datos.js").write_text("// Generado por construir.py desde datos/\nwindow.Datos = " + json.dumps(
-    {"nilo": {"desde": nilo[0][0], "x": [v for _, v in nilo]}, "pbi": {"desde": 1959, "x": pbi}, "consumo": {"desde": 1959, "c": [float(a["consumo_real"]) for a in ci], "y": [float(a["ingreso_disponible_real"]) for a in ci], "corte": 90}, "co2": {"desde": 1958 + 2 / 12, "x": [float(a["co2"]) for a in csv.DictReader(open(R / "datos" / "co2.csv"))]}, "empresas": {"desde": 1935, "nombres": [a["empresa"] for a in em], "x": [[float(v) for k, v in a.items() if k != "empresa"] for a in em]}, "azar": json.loads((R / "datos" / "azar.json").read_text()), "orden": json.loads((R / "datos" / "orden.json").read_text()), "eeuu": json.loads((R / "datos" / "respuestas_eeuu.json").read_text())}) + ";\n")
+    {"nilo": {"desde": nilo[0][0], "x": [v for _, v in nilo]}, "pbi": {"desde": 1959, "x": pbi}, "consumo": {"desde": 1959, "c": [float(a["consumo_real"]) for a in ci], "y": [float(a["ingreso_disponible_real"]) for a in ci], "corte": 90}, "co2": {"desde": 1958 + 2 / 12, "x": [float(a["co2"]) for a in csv.DictReader(open(R / "datos" / "co2.csv"))]}, "manchas": {"desde": 1700, "x": [float(a["manchas"]) for a in csv.DictReader(open(R / "datos" / "manchas.csv"))]}, "empresas": {"desde": 1935, "nombres": [a["empresa"] for a in em], "x": [[float(v) for k, v in a.items() if k != "empresa"] for a in em]}, "azar": json.loads((R / "datos" / "azar.json").read_text()), "orden": json.loads((R / "datos" / "orden.json").read_text()), "eeuu": json.loads((R / "datos" / "respuestas_eeuu.json").read_text())}) + ";\n")
 dd = list(csv.DictReader(open(R / "datos" / "euro_diario.csv"))); meses = [[i, a["dia"][:7]] for i, a in enumerate(dd) if i == 0 or a["dia"][:7] != dd[i - 1]["dia"][:7]]
 (D / "js" / "euro_diario.js").write_text("// Generado por construir.py: dólares por diez mil euros, por día hábil, y dónde empieza cada mes\nwindow.EuroDiario = " + json.dumps({"x": [round(1e4 * float(a["dolares_por_euro"])) for a in dd], "meses": meses, "regla": json.loads((R / "datos" / "volatilidad.json").read_text())["regla"], "mitad": json.loads((R / "datos" / "reloj.json").read_text())["primera_mitad"]}, separators=(",", ":")) + ";\n")
 (D / "index.html").write_text(portada()); (D / ".nojekyll").write_text("")

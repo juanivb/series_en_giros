@@ -27,6 +27,7 @@ Todo número del texto sale de un script de `verificaciones/`.
 | apertura | −2·ln(largo)/s²; con golpes normales es la varianza |
 | abanico | todas las flechas juntas |
 | la de uno y la de todos | la flecha promedio de una sola historia, y la de muchas juntas, que es el promedio de aquéllas |
+| barajar | desordenar los pasos y volver a mirar, para saber si lo que se ve depende del orden |
 | reloj | lo que mide cuánto dura un tramo: días, meses, páginas, volatilidad acumulada |
 | área | la panza del camino de dos series; positiva si la primera va antes |
 | altura | lo que la flecha promedio se despega del piso en la esfera; anota el orden |
