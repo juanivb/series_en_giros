@@ -1,0 +1,16 @@
+{
+ "titulo": "Series de tiempo en giros",
+ "bajada": "Una introducción dibujada",
+ "capitulos": [
+  {"n": 1, "titulo": "Una serie es un camino", "ve": "Cada paso es un giro.", "archivo": null},
+  {"n": 2, "titulo": "Ruido blanco y paseo al azar", "ve": "La flecha se achica siempre en la misma proporción.", "archivo": null},
+  {"n": 3, "titulo": "Memoria y raíz unitaria", "ve": "El abanico que se frena y el que no para.", "archivo": "03_memoria_y_raiz_unitaria", "scripts": ["nucleo.js", "dibujo.js", "datos.js", "cap03.js"]},
+  {"n": 4, "titulo": "Estacionariedad y relojes", "ve": "El mismo abanico, medido con otro reloj.", "archivo": null},
+  {"n": 5, "titulo": "Ergodicidad", "ve": "Una serie larga contra muchas cortas.", "archivo": null},
+  {"n": 6, "titulo": "Volatilidad", "ve": "Pasos que giran mucho o poco, en rachas.", "archivo": null},
+  {"n": 7, "titulo": "Antes y después", "ve": "Giros que cambian si cambia el orden: del círculo a la esfera.", "archivo": null},
+  {"n": 8, "titulo": "Dos series y cointegración", "ve": "Quién va antes, y la dirección en que el abanico no se abre.", "archivo": null},
+  {"n": 9, "titulo": "Golpes y respuestas", "ve": "Un golpe hace girar el abanico; cada clase de golpe lo abre un poco.", "archivo": "09_golpes_y_respuestas", "scripts": ["nucleo.js", "dibujo.js", "datos.js", "cap09.js"]},
+  {"n": 10, "titulo": "Dónde engaña el dibujo", "ve": "Golpes grandes, vueltas de más y lo que z no ve.", "archivo": null}
+ ]
+}
