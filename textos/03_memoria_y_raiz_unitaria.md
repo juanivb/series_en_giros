@@ -253,7 +253,7 @@ hay que decidir, se usa una prueba, y mejor si son dos.
 <div class="nota">
 <p><strong>Nota técnica.</strong> La flecha de una serie es e<sup>i·s·(x<sub>N</sub> − x<sub>0</sub>)</sup>, y z es su promedio: la función característica del
 desplazamiento, un objeto conocido desde hace un siglo. En el resto del libro cada paso va a ser un cuaternión que gira medio ángulo, así que esta sonda <em>s</em> es la mitad
-de la <em>ξ</em> de otros textos. Acá no se nota, porque sobre un círculo el orden de los giros no importa. En el capítulo 7 va a importar, y ahí vamos a necesitar la esfera.</p>
+de la <em>ξ</em> de otros textos. Acá no se nota, porque sobre un círculo el orden de los giros no importa. En el <a href="07_antes_y_despues.html">capítulo 7</a> va a importar, y ahí vamos a necesitar la esfera.</p>
 <p>La fórmula del largo supone golpes independientes, con distribución normal de varianza 1, y series que arrancan todas en cero. Los golpes «enormes» son de Cauchy con
 escala 0,1. En ese caso el largo es e<sup>−s·E</sup>, donde E es 0,1·N en el paseo y se frena en 0,1/(1 − φ) en la serie que olvida.</p>
 <p>Las dos series simuladas de la figura de las ventanas se eligieron entre 300 por ser las que más se parecen a lo que predice la cuenta. Con una sola serie de 200 pasos, lo común es apartarse un cuarto o un tercio.</p>

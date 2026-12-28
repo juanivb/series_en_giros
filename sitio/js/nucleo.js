@@ -51,6 +51,30 @@
     return [a, b, c];
   }
   const aperturaMezcla = (S, ang) => S[0] * Math.cos(ang) ** 2 + 2 * S[1] * Math.cos(ang) * Math.sin(ang) + S[2] * Math.sin(ang) ** 2;
+  // Parejas en las que una serie va antes: la segunda copia a la primera con d pasos de demora (d negativo: al revés), con parecido c.
+  function parejas(M, T, semilla, d, c) {
+    const D = Math.abs(d), e = golpes(M, T + D, semilla, "parejos"), n = golpes(M, T, semilla + 1000, "parejos"), q = Math.sqrt(1 - c * c);
+    const antes = e.map((r) => r.subarray(D)), despues = e.map((r, m) => n[m].map((v, t) => c * r[t] + q * v));
+    return d >= 0 ? [antes, despues] : [despues, antes];
+  }
+  // Área entre el camino de los pasos (u, v) y la recta que une sus puntas. Positiva si la primera va antes.
+  function area(u, v, n) {
+    let x = 0, y = 0, a = 0; for (let t = 0; t < (n === undefined ? u.length : n); t++) { a += (x * v[t] - y * u[t]) / 2; x += u[t]; y += v[t]; }
+    return a;
+  }
+  // Giros en la esfera: cada paso gira s·u alrededor del eje de la primera y s·v alrededor del de la segunda. Devuelve [w, i, j, k]; k es la altura.
+  function esfera(u, v, s, n) {
+    let w = 1, i = 0, j = 0, k = 0;
+    for (let t = 0; t < (n === undefined ? u.length : n); t++) {
+      const m = Math.hypot(u[t], v[t]), c = Math.cos(s * m), e = m > 0 ? Math.sin(s * m) / m : 0, a = e * u[t], b = e * v[t];
+      [w, i, j, k] = [w * c - i * a - j * b, w * a + i * c - k * b, w * b + j * c + k * a, k * c + i * b - j * a];
+    }
+    return [w, i, j, k];
+  }
+  // Área promedio en N pasos, a partir de la correlación corrida r(h): h > 0 compara a la primera con lo que hace la segunda h pasos después.
+  function areaEsperada(r, N) { let a = 0; for (let h = 1; h < N; h++) a += ((N - h) * (r(h) - r(-h))) / 2; return a; }
+  // Dos giros iguales de un cuerpo, en los dos órdenes: ángulo entre los dos finales.
+  const desorden = (a) => 4 * Math.asin(Math.sin(a / 2) ** 2);
   // Flecha promedio de una lista de desplazamientos: gira s radianes por unidad.
   function flecha(desplazamientos, s) {
     let c = 0, k = 0;
@@ -92,6 +116,6 @@
     const t = x.toFixed(d === undefined ? 2 : d);
     return (Number(t) === 0 ? t.replace("-", "") : t).replace(".", ",").replace("-", "−");
   }
-  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
+  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
   if (typeof module !== "undefined" && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(typeof window !== "undefined" ? window : globalThis);

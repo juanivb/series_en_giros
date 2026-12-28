@@ -51,7 +51,7 @@ nilo = [(int(a["anio"]), int(a["caudal"])) for a in csv.DictReader(open(R / "dat
 pbi = [float(a["pbi_real"]) for a in csv.DictReader(open(R / "datos" / "pbi_eeuu.csv"))]
 ci = list(csv.DictReader(open(R / "datos" / "consumo_ingreso.csv")))
 (D / "js" / "datos.js").write_text("// Generado por construir.py desde datos/\nwindow.Datos = " + json.dumps(
-    {"nilo": {"desde": nilo[0][0], "x": [v for _, v in nilo]}, "pbi": {"desde": 1959, "x": pbi}, "consumo": {"desde": 1959, "c": [float(a["consumo_real"]) for a in ci], "y": [float(a["ingreso_disponible_real"]) for a in ci], "corte": 90}, "eeuu": json.loads((R / "datos" / "respuestas_eeuu.json").read_text())}) + ";\n")
+    {"nilo": {"desde": nilo[0][0], "x": [v for _, v in nilo]}, "pbi": {"desde": 1959, "x": pbi}, "consumo": {"desde": 1959, "c": [float(a["consumo_real"]) for a in ci], "y": [float(a["ingreso_disponible_real"]) for a in ci], "corte": 90}, "orden": json.loads((R / "datos" / "orden.json").read_text()), "eeuu": json.loads((R / "datos" / "respuestas_eeuu.json").read_text())}) + ";\n")
 (D / "index.html").write_text(portada()); (D / ".nojekyll").write_text("")
 C = IND["capitulos"]; hechos = 0
 for i, c in enumerate(C):

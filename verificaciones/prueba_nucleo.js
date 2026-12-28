@@ -32,6 +32,15 @@ for (const phi of [0.8, 1]) {
 // la nube de dos series atadas: apertura de cada mezcla, fórmula contra 20.000 parejas
 { const A = [[1, 0], [0.2, 0.8]], K = 20, S = N.nube(A, K), u = N.golpes(M, K, 21, "parejos"), v = N.golpes(M, K, 22, "parejos"), P = u.map((r, i) => { const [x, y] = N.camino2(r, v[i], A); return [x[K], y[K]]; });
   for (const g of [0, 45, 135]) { const a = (g * Math.PI) / 180, t = N.aperturaMezcla(S, a); ver(`apertura de la mezcla a ${g} grados`, N.desvio(P.map(([x, y]) => x * Math.cos(a) + y * Math.sin(a))) ** 2, t, 0.04 * t); } }
+// el orden: áreas, alturas y giros de un cuerpo
+{ ver("primero una, después la otra: área", N.area([1, 0], [0, 1]), 0.5, 1e-12); ver("al revés: área", N.area([0, 1], [1, 0]), -0.5, 1e-12);
+  ver("altura de dos giros sueltos = producto de senos", N.esfera([1, 0], [0, 1], 0.3)[3], Math.sin(0.3) ** 2, 1e-12);
+  const q = N.esfera([0.4, -1, 2], [0, 0, 0], 0.3); ver("con una sola serie queda el círculo", q[1], Math.sin(0.3 * 1.4), 1e-12); ver("con una sola serie no hay altura", q[3], 0, 1e-12);
+  const [u, v] = N.parejas(M, 12, 31, 1, 0.9), p = (f) => u.reduce((a, r, m) => a + f(r, v[m]) / M, 0), J = require("./cap07.json"); ver("área promedio, un paso de adelanto", p((a, b) => N.area(a, b)), N.areaEsperada((h) => (h === 1 ? 0.9 : 0), 12), 0.12);
+  ver("altura promedio contra Python", p((a, b) => N.esfera(a, b, 0.2)[3]), J.esfera["1"].altura, 0.01); ver("película al revés: el área cambia de signo", N.area(Array.from(u[0]).reverse().map((x) => -x), Array.from(v[0]).reverse().map((x) => -x)), -N.area(u[0], v[0]), 1e-9);
+  // el libro, con matrices: el ángulo entre los dos finales
+  const X = (a) => [[1, 0, 0], [0, Math.cos(a), -Math.sin(a)], [0, Math.sin(a), Math.cos(a)]], Y = (a) => [[Math.cos(a), 0, Math.sin(a)], [0, 1, 0], [-Math.sin(a), 0, Math.cos(a)]], por = (A, B) => A.map((f) => [0, 1, 2].map((j) => f[0] * B[0][j] + f[1] * B[1][j] + f[2] * B[2][j]));
+  for (const g of [90, 45, 10]) { const a = (g * Math.PI) / 180, P = por(Y(a), X(a)), Q = por(X(a), Y(a)); let t = 0; for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) t += P[i][j] * Q[i][j]; ver(`libro, giros de ${g} grados`, N.desorden(a), Math.acos((t - 1) / 2), 1e-9); } }
 // los números que se muestran
 for (const [x, d, t] of [[-0.2, , "−0,20"], [-0.198, , "−0,20"], [-0.001, , "0,00"], [0, , "0,00"], [-0.4, 0, "0"], [-0.6, 0, "−1"], [1.255, 1, "1,3"], [-0.04, 1, "0,0"], [12.5, 2, "12,50"]]) {
   const ok = N.num(x, d) === t; if (!ok) fallas++; console.log((ok ? "bien " : "FALLA") + ` se escribe ${x}: ${N.num(x, d)}`); }

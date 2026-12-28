@@ -1,0 +1,97 @@
+{
+ "libro": {
+  "90": 120.0,
+  "45": 33.7,
+  "20": 6.9,
+  "10": 1.7
+ },
+ "esfera": {
+  "-1": {
+   "altura": -0.25,
+   "area": -4.97,
+   "area_formula": -4.95
+  },
+  "0": {
+   "altura": 0.0,
+   "area": 0.01,
+   "area_formula": 0.0
+  },
+  "1": {
+   "altura": 0.25,
+   "area": 4.95,
+   "area_formula": 4.95
+  }
+ },
+ "trampa": {
+  "area_8": 4.03,
+  "formula": 4.05,
+  "sin_memoria": 0.0
+ },
+ "comparacion": {
+  "0.1": {
+   "area": 10,
+   "granger": 23
+  },
+  "0.2": {
+   "area": 22,
+   "granger": 74
+  },
+  "0.3": {
+   "area": 41,
+   "granger": 98
+  },
+  "ida_y_vuelta": {
+   "area": 4,
+   "granger": 97
+  }
+ },
+ "pares": {
+  "consumo_pbi": {
+   "tal_cual": {
+    "area_8": 1.72,
+    "banda_8": 0.91,
+    "p_8": 0.0,
+    "ventanas_afuera": 11
+   },
+   "limpias": {
+    "area_8": 1.77,
+    "banda_8": 0.98,
+    "p_8": 0.0,
+    "ventanas_afuera": 11
+   },
+   "granger_ida": 0.0,
+   "granger_vuelta": 0.7844
+  },
+  "pbi_desempleo": {
+   "tal_cual": {
+    "area_8": 2.58,
+    "banda_8": 0.85,
+    "p_8": 0.0,
+    "ventanas_afuera": 11
+   },
+   "limpias": {
+    "area_8": 0.38,
+    "banda_8": 1.02,
+    "p_8": 0.492,
+    "ventanas_afuera": 0
+   },
+   "granger_ida": 0.0001,
+   "granger_vuelta": 0.0002
+  }
+ },
+ "manchas": {
+  "ciclos": 26,
+  "sube": 4.3,
+  "baja": 6.6,
+  "diferencia": 2.3,
+  "suben_mas_rapido": 20,
+  "copias_95": 1.1,
+  "copias_max": 1.9,
+  "copia_sube": 5.8,
+  "copia_baja": 6.0,
+  "correlacion_1": [
+   0.82,
+   0.82
+  ]
+ }
+}

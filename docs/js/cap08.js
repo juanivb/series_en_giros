@@ -62,7 +62,7 @@
       const fin = []; NS.forEach((K, j) => { const S = N.nube(A, K), f = (t) => Math.exp((-s * s * N.aperturaMezcla(S, t * GR)) / 2), o = []; for (let t = 0; t <= 180; t++) o.push([E.X(t), E.Y(f(t))]); D.trazo(L.g, o, col("tinta"), 1.2 + 0.8 * j, 0.45 + 0.25 * j); let y = E.Y(f(180)); for (const w of fin) if (Math.abs(w - y) < 13) y = w + 13; fin.push(y); D.texto(L.g, `${K} pasos`, E.X(180) + 5, y + 4, "left"); });
       D.punto(L.g, E.X(g.v), E.Y(z.largo), 6, tono); D.texto(L.g, "largo de z", E.X(0) + 4, 12);
       const ap = N.aperturaMezcla(N.nube(A, k), an), sg = q < 0 ? "−" : "+";
-      d.textContent = `Mezcla: ${num(c)} · dueño ${sg} ${num(Math.abs(q))} · perro. A los ${k} pasos, la apertura es ${num(ap, 1)} y la flecha promedio mide ${num(z.largo)}. ${i === 0 ? "Se frena en todas las direcciones." : i === 2 ? "No se frena en ninguna dirección." : frena ? "En esta dirección se frena." : "En esta dirección no se frena."}`; a.setAttribute("aria-label", d.textContent); b.setAttribute("aria-label", `Largo de la flecha promedio según la dirección, a 10, 40 y 120 pasos, para ${CASOS[i][1].toLowerCase()}`);
+      d.textContent = `Mezcla: ${num(c)} · dueño ${sg} ${num(Math.abs(q))} · perro. ${k === 1 ? "Con 1 paso" : `Con ${k} pasos`}, la apertura es ${num(ap, 1)} y la flecha promedio mide ${num(z.largo)}. ${i === 0 ? "Se frena en todas las direcciones." : i === 2 ? "No se frena en ninguna dirección." : frena ? "En esta dirección se frena." : "En esta dirección no se frena."}`; a.setAttribute("aria-label", d.textContent); b.setAttribute("aria-label", `Largo de la flecha promedio según la dirección, a 10, 40 y 120 pasos, para ${CASOS[i][1].toLowerCase()}`);
     }
     return dibujar;
   });

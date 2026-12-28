@@ -118,7 +118,8 @@ Se llama **modelo de corrección de errores**. El 0,2 es la correa: con ese valo
 están cointegradas, al menos una de las dos corrige.
 
 Quién corrige decide quién manda, y eso se ve siguiendo un golpe hasta el final. Es lo que hace el [capítulo 9](09_golpes_y_respuestas.html). Y hay otra manera de preguntarlo, mirando quién se
-mueve primero: ahí importa el orden de los pasos, que es el tema del capítulo 7.
+mueve primero, como en el
+[capítulo 7](07_antes_y_despues.html). En esta historia, el dueño va antes.
 
 ## Dónde engaña el dibujo
 
