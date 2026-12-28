@@ -1,0 +1,134 @@
+{
+ "euro": {
+  "dias": 6964,
+  "paso_tipico": 0.57,
+  "limite": 0.024,
+  "pasos": {
+   "1": 0.011,
+   "5": -0.024,
+   "20": 0.001,
+   "60": 0.007
+  },
+  "tamanos": {
+   "1": 0.081,
+   "5": 0.131,
+   "20": 0.144,
+   "60": 0.103,
+   "100": 0.077,
+   "200": 0.009
+  },
+  "pasos_fuera_60": 2,
+  "tamanos_fuera_60": 60,
+  "calma": {
+   "dias": 1389,
+   "grandes": 1.2,
+   "suben": 48,
+   "tamano": 0.47
+  },
+  "agitado": {
+   "dias": 1389,
+   "grandes": 12.1,
+   "suben": 48,
+   "tamano": 1.0
+  },
+  "mas_agitado": [
+   "2008-12-19",
+   2.9
+  ],
+  "mas_calmo": [
+   "2014-06-11",
+   0.28
+  ],
+  "flecha_y_desvio": 0.99
+ },
+ "regla": {
+  "fijo": 0.00337,
+  "hoy": 0.0319,
+  "antes": 0.9648,
+  "memoria": 0.9967,
+  "mitad_en_dias": 210,
+  "tres_o_mas": [
+   75,
+   57,
+   19
+  ],
+  "tamanos_antes_despues": [
+   0.081,
+   0.131,
+   0.144,
+   -0.029,
+   0.018,
+   0.027
+  ],
+  "fuera_60_despues": 7
+ },
+ "mitad": {
+  "0.5": 1.0,
+  "0.8": 3.1,
+  "0.9": 6.6,
+  "0.95": 13.5,
+  "0.99": 69.0
+ },
+ "ventana": {
+  "epoca": {
+   "desvio": 2.9,
+   "flecha": 2.8,
+   "mediana": 3.0
+  },
+  "loco": {
+   "desvio": 2.9,
+   "flecha": 1.0,
+   "mediana": 1.1
+  }
+ },
+ "loco_segun_donde_cae": [
+  1.0,
+  1.4
+ ],
+ "pbi": {
+  "antes": [
+   99,
+   1.09
+  ],
+  "despues": [
+   96,
+   0.51
+  ],
+  "caidas": [
+   18,
+   5
+  ]
+ },
+ "pruebas": {
+  "pi": {
+   "pasos": 0.7865,
+   "tamanos": 0.6568,
+   "engle": 0.63
+  },
+  "euro": {
+   "pasos": 0.0763,
+   "tamanos": 0.0,
+   "engle": 0.0
+  },
+  "euro_dividido": {
+   "pasos": 0.5119,
+   "tamanos": 0.6042,
+   "engle": 0.5997
+  },
+  "pbi": {
+   "pasos": 0.3676,
+   "tamanos": 0.001,
+   "engle": 0.0208
+  },
+  "pbi_antes": {
+   "pasos": 0.9115,
+   "tamanos": 0.5242,
+   "engle": 0.7225
+  },
+  "pbi_despues": {
+   "pasos": 0.0716,
+   "tamanos": 0.6952,
+   "engle": 0.8292
+  }
+ }
+}

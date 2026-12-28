@@ -86,6 +86,16 @@
     const u = azar(semilla), sale = (f) => { let q = u(), j = 0; while (j < f.length - 1 && q >= f[j]) q -= f[j++]; return j; };
     return Array.from({ length: M }, () => { let i = Math.floor(u() * pasos.length); return Float64Array.from({ length: T }, (_, t) => { if (t) i = sale(P[i]); return pasos[i]; }); });
   }
+  // Volatilidad. La regla: vol² de mañana = fijo + hoy·paso² + antes·vol². Con golpes arma la serie; con pasos ya dados, calcula la volatilidad de cada uno.
+  function regla(golpes, fijo, hoy, antes) {
+    let h = hoy + antes < 1 ? fijo / (1 - hoy - antes) : 1; const paso = [], vol = [];
+    for (const e of golpes) { const v = Math.sqrt(h); vol.push(v); paso.push(v * e); h = fijo + hoy * v * v * e * e + antes * h; }
+    return { paso, vol };
+  }
+  function filtro(x, fijo, hoy, antes) { let h = x.reduce((a, q) => a + q * q, 0) / x.length; return x.map((p) => { const v = Math.sqrt(h); h = fijo + hoy * p * p + antes * h; return v; }); }
+  // Lo mismo sin regla, con los W pasos anteriores: la raíz del promedio de los cuadrados y la raíz de la apertura de sus flechas. El lugar t usa los pasos t−W … t−1.
+  const raizCuadrados = (v) => Math.sqrt(v.reduce((a, q) => a + q * q, 0) / v.length), porFlecha = (v, s) => Math.sqrt(abertura(flecha(v, s).largo, s));
+  function correlacion(x, h) { const m = x.reduce((a, q) => a + q, 0) / x.length; let c = 0, v = 0; for (let t = 0; t < x.length; t++) { v += (x[t] - m) ** 2; if (t >= h) c += (x[t] - m) * (x[t - h] - m); } return c / v; }
   // Flecha promedio de una lista de desplazamientos: gira s radianes por unidad.
   function flecha(desplazamientos, s) {
     let c = 0, k = 0;
@@ -127,6 +137,6 @@
     const t = x.toFixed(d === undefined ? 2 : d);
     return (Number(t) === 0 ? t.replace("-", "") : t).replace(".", ",").replace("-", "−");
   }
-  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
+  const N = { num, azar, normal, cauchy, golpes, camino, camino2, potencias, nube, aperturaMezcla, parejas, area, esfera, areaEsperada, desorden, cadena, pasosCadena, regla, filtro, raizCuadrados, porFlecha, correlacion, flecha, apertura, largoTeorico, piso, pasoTipico, ventanas, abertura, desvio, ESCALA_CAUCHY };
   if (typeof module !== "undefined" && module.exports) module.exports = N; else raiz.Nucleo = N;
 })(typeof window !== "undefined" ? window : globalThis);

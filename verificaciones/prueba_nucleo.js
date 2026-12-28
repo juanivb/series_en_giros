@@ -50,6 +50,13 @@ for (const phi of [0.8, 1]) {
     const z = N.cadena(p, P, 0.3, 24); for (const n of [1, 8, 24]) ver(`${k}, largo exacto a los ${n} pasos`, z[n], J.proporcion[k].z[n], 1e-4); ver(`${k}, simulado a los 24`, N.flecha(N.pasosCadena(M, 24, 51, p, P).map((e) => N.camino(e, 1)[24]), 0.3).largo, z[24], 0.02); }
   const x = { pi: Array.from(N.camino(Float64Array.from(A.pi, (c) => +c - 4.5), 1)), euro: A.euro.x.map((v) => 100 * Math.log(v)) };
   for (const k in x) for (const n of [2, 10, 20]) ver(`${k}, largo en ${n} pasos`, N.flecha(N.ventanas(x[k], n, N.pasoTipico(x[k])), 0.3).largo, J.reales[k].z[n], 0.0051); }
+// capítulo 6: la volatilidad del euro, contra Python
+{ const J = require("./cap06.json"), [w, a, b] = require("../datos/volatilidad.json").regla, p = require("fs").readFileSync(__dirname + "/../datos/euro_diario.csv", "utf8").trim().split("\n").slice(1).map((l) => +l.split(",")[1]);
+  const c = Array.from({ length: p.length }, (_, t) => 100 * Math.log(p[t])), u = N.pasoTipico(c), x = c.slice(1).map((v, t) => (v - c[t]) / u), m = x.map(Math.abs); ver("euro, paso típico", u, J.euro.paso_tipico, 0.0051);
+  for (const h of [1, 20, 60]) { ver(`euro, correlación de los pasos a ${h}`, N.correlacion(x, h), J.euro.pasos[h], 6e-4); ver(`euro, correlación de los tamaños a ${h}`, N.correlacion(m, h), J.euro.tamanos[h], 6e-4); }
+  let mayor = 0; for (let t = 20; t <= x.length; t++) mayor = Math.max(mayor, N.porFlecha(x.slice(t - 20, t), 0.5)); ver("euro, volatilidad más alta", mayor, J.euro.mas_agitado[1], 0.0051);
+  const v = N.filtro(x, w, a, b), q = x.map((z, t) => z / v[t]), d = N.desvio(q); ver("euro, días locos antes de dividir", m.filter((z) => z > 3).length, J.regla.tres_o_mas[0], 0); ver("y después", q.filter((z) => Math.abs(z) > 3 * d).length, J.regla.tres_o_mas[1], 0);
+  const g = N.golpes(1, 200000, 61, "parejos")[0], r = N.regla(g, 0.05, 0.1, 0.85); ver("la regla mantiene la varianza en 1", N.raizCuadrados(r.paso) ** 2, 1, 0.05); }
 // los números que se muestran
 for (const [x, d, t] of [[-0.2, , "−0,20"], [-0.198, , "−0,20"], [-0.001, , "0,00"], [0, , "0,00"], [-0.4, 0, "0"], [-0.6, 0, "−1"], [1.255, 1, "1,3"], [-0.04, 1, "0,0"], [12.5, 2, "12,50"]]) {
   const ok = N.num(x, d) === t; if (!ok) fallas++; console.log((ok ? "bien " : "FALLA") + ` se escribe ${x}: ${N.num(x, d)}`); }

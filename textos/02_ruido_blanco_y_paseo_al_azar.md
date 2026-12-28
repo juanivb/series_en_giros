@@ -74,7 +74,7 @@ Las dos definiciones no son idénticas. La del dibujo pide un poco más, y ahora
 - **En rachas.** Hay épocas tranquilas, de pasos chicos, y épocas agitadas, de pasos grandes. El signo es siempre una moneda.
 
 Esta última es la interesante. La **correlación** mide cuánto se parece cada paso al anterior: 1 si lo repite, 0 si no tiene nada que ver, −1 si lo invierte. En las rachas da cero, así que con la primera definición son ruido blanco. Pero la flecha se aparta de la línea: a los 20 pasos mide 0,48. No
-podés adivinar para dónde va el próximo paso, y sí podés adivinar si va a ser grande. Todavía hay memoria, y está en el tamaño. De eso trata el capítulo 6.
+podés adivinar para dónde va el próximo paso, y sí podés adivinar si va a ser grande. Todavía hay memoria, y está en el tamaño. De eso trata el [capítulo 6](06_volatilidad.html).
 
 ## Con datos reales
 
